@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { File } from 'node:buffer';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Script, createContext } from 'node:vm';
+import { checkCinema } from './cinema.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
@@ -93,4 +94,5 @@ const invalid = JSON.parse(await saved.text());
 invalid.config.fps = 0;
 await assert.rejects(project.open(new Blob([JSON.stringify(invalid)])), { code: 'PROJECT_INVALID' });
 await assert.rejects(project.open(saved.slice(0, -1)), { code: 'PROJECT_INVALID' });
-console.log('Passed script, offline asset, export and project checks.');
+await checkCinema(modules.get('portrait.js'), project);
+console.log('Passed script, offline asset, export, cinema and project checks.');

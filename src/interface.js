@@ -102,14 +102,18 @@
     pngHint:['تصویر از لحظهٔ انتخاب‌شده ذخیره می‌شود.','Saves the selected frame.'],
     svgHint:['حروف برداری با رنگ‌های انتخابی ذخیره می‌شوند. فونت محلی را روی دستگاه مقصد هم نصب کن.','Vector letters in your selected colors. Install custom fonts on the viewing device.'],
     rotatedLeft:['چرخش به چپ','Rotate left'],rotatedRight:['چرخش به راست','Rotate right'],
+    phosphor:['سبز نئون','Neon green'],console:['حالت هکری','Hacker mode'],
+    cipher:['باران کُد','Cipher Rain'],trace:['اسکن چهره','Face Scan'],signal:['سیگنال شبح','Ghost Signal'],
+    crt:['خطوط مانیتور قدیمی','CRT scanlines'],hud:['نمایش ترمینال','Terminal overlay'],
+    density:['تراکم کُدها','Code density'],caption:['متن ترمینال','Terminal message'],
     matrix:['باران ماتریکس','Matrix Rain'],glitch:['گلیچ','Glitch'],reveal:['تبدیل به حروف','Human to ASCII'],burst:['انفجار ذرات','Particle Burst'],
     hologram:['هولوگرام','Hologram'],parallax:['عمق سه‌بعدی','3D Parallax'],dna:['مارپیچ DNA','DNA Helix'],terminal:['ترمینال','Terminal'],typewriter:['ماشین تحریر','Typewriter'],
     wave:['موج','Wave'],orbit:['مدار','Orbit'],prism:['منشور','Prism'],embers:['جرقه‌ها','Embers'],scan:['اسکن','Scan Lines'],echo:['پژواک','Echo']
   });
-  const effects={classic:'ember',matrix:'mint',glitch:'rose',reveal:'pearl',burst:'ember',hologram:'sky',parallax:'iris',dna:'mint',
+  const effects={cipher:'phosphor',trace:'phosphor',signal:'phosphor',classic:'ember',matrix:'mint',glitch:'rose',reveal:'pearl',burst:'ember',hologram:'sky',parallax:'iris',dna:'mint',
     terminal:'mint',typewriter:'pearl',wave:'sky',orbit:'rose',prism:'iris',embers:'ember',scan:'sky',echo:'rose'};
-  const ranges={detail:[50,175,1],brightness:[.5,1.5,.01],contrast:[.5,2,.01],sharpness:[0,2,.01],glow:[0,1,.01],motion:[0,2,.01],speed:[.25,2,.05],duration:[5,60,1],size:[.7,1.4,.01],zoom:[1,3,.01],panX:[-1,1,.01],panY:[-1,1,.01]};
-  const swatches={ember:'#ff762d',pearl:'#f1f0eb',mint:'#31dc97',sky:'#49caff',iris:'#b487ff',rose:'#ff679a',photo:'conic-gradient(#ffca62,#e85a6b,#9654fe,#498aff,#25d8aa,#ffca62)',gradient:'linear-gradient(140deg,#ffe27c,#f6623e,#922ad2)'};
+  const ranges={density:[0,1,.01],detail:[50,175,1],brightness:[.5,1.5,.01],contrast:[.5,2,.01],sharpness:[0,2,.01],glow:[0,1,.01],motion:[0,2,.01],speed:[.25,2,.05],duration:[5,60,1],size:[.7,1.4,.01],zoom:[1,3,.01],panX:[-1,1,.01],panY:[-1,1,.01]};
+  const swatches={phosphor:'#3dff65',ember:'#ff762d',pearl:'#f1f0eb',mint:'#31dc97',sky:'#49caff',iris:'#b487ff',rose:'#ff679a',photo:'conic-gradient(#ffca62,#e85a6b,#9654fe,#498aff,#25d8aa,#ffca62)',gradient:'linear-gradient(140deg,#ffe27c,#f6623e,#922ad2)'};
   const alphabet={classic:'.,:;!-~=+ivx?toafnuJXpZCkhw8O0%#@M',binary:'01001000 01101001',minimal:'.:-=+*#%@',code:'.:<>/[]{}()!$&%#@',latin:'Abcdefghijklmnopqrstuvwxyz',russian:'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШ',dari:'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی',pashto:'ا ب پ ت ټ ث ج چ ح خ څ ځ د ډ ذ ر ړ ز ژ ږ ښ ګ ڼ ې',custom:''};
   const t=k=>strings[k]?.[language]??k;
   const label=(el,key)=>{el.dataset.label=key;el.title=t(key);el.setAttribute('aria-label',t(key))};
@@ -128,6 +132,7 @@
     });
   }
   choose('strip','effect',Object.keys(effects));
+  $('effectCount').textContent=Object.keys(effects).length;
   choose('swatches','palette',Object.keys(swatches));
   choose('ratios','aspect',['16:9','9:16','1:1','4:5']);
   choose('formats','format',['mp4','webm','gif','png','svg','txt','html']);
@@ -173,6 +178,11 @@
       }
     });
     all('[data-key]').forEach(b=>pressed(b,String(config[b.dataset.key])===b.dataset.value));
+    const cinema=effects[config.effect]==='phosphor';
+    document.body.classList.toggle('cinematic',cinema);
+    $('cinema').hidden=!cinema;
+    $('captionRow').hidden=!config.hud;
+    $('modeName').textContent=config.effect.toUpperCase();
     $('gradient').hidden=config.palette!=='gradient';
     $('colorName').textContent=t(config.palette);
     $('glyphPreview').textContent=alphabet[config.chars]||config.text;

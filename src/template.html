@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111114">
   <meta name="description" content="Create and export moving ASCII portraits from photos, videos and a webcam. Processing stays in your browser.">
-  <title>Glyph 2 • ASCII Portrait Studio</title>
+  <title>Glyph 2.1 • ASCII Portrait Studio</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
   <script defer src="portrait.js"></script>
@@ -84,7 +84,7 @@
       </div>
       <section id="effects">
         <div class="sectionHead">
-          <h2><i data-i="stack"></i><span data-t="effects"></span><small>16</small></h2>
+          <h2><i data-i="stack"></i><span data-t="effects"></span><small id="effectCount"></small></h2>
           <div class="scrollButtons"><button id="previous" class="icon" data-label="previous"><i data-i="left"></i></button><button id="next" class="icon" data-label="next"><i data-i="right"></i></button></div>
         </div>
         <div id="strip" role="group" data-label="effects"></div>
@@ -104,6 +104,13 @@
             <div class="row"><strong data-t="palette"></strong><span id="colorName" class="muted"></span></div>
             <div id="swatches" dir="ltr"></div>
             <div class="row" id="gradient" hidden><label><span data-t="low"></span><input type="color" data-prop="colorA"></label><label><span data-t="high"></span><input type="color" data-prop="colorB"></label></div>
+          </div>
+          <div class="block" id="cinema" hidden>
+            <div class="row"><strong class="consoleTitle"><i data-i="code"></i><span data-t="console"></span></strong><span id="modeName" dir="ltr"></span></div>
+            <div data-ranges="density"></div>
+            <label class="row"><span data-t="crt"></span><input type="checkbox" data-prop="crt"></label>
+            <label class="row"><span data-t="hud"></span><input type="checkbox" data-prop="hud"></label>
+            <label class="stack" id="captionRow"><span data-t="caption"></span><input maxlength="40" type="text" data-prop="caption" id="caption" dir="auto" spellcheck="false" autocomplete="off"></label>
           </div>
           <div class="block" data-ranges="detail brightness contrast sharpness glow"></div>
           <div class="block"><strong data-t="animation"></strong><div data-ranges="motion speed duration"></div>

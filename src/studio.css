@@ -304,3 +304,29 @@ body.wideView #stage{position:fixed;inset:0;background:#070708;z-index:10}
   .drawer-open #replay,.drawer-open #speedCycle{display:none}
 }
 @media(max-width:450px){#strip button{flex-basis:91px}}
+
+/* Green controls follow the three cinematic presets. */
+body.cinematic{--chrome:#111714;--surface:#1d2521;--raised:#29372f;--accent:#50f982;--light:#75ff9d;--muted:#a6b6ad;--ink:#f1f8f2;--line:#c0f8d516;--outline:#ceffdd24}
+.cinematic .brand img{filter:hue-rotate(103deg) brightness(1.33)}
+.cinematic #stage{background-color:#070e0b}
+.cinematic :is(#transport,.panel){background:#111914}
+.cinematic .primary{color:#052412}
+.cinematic .primary:hover{background:#83ffa7}
+.cinematic .meter b{box-shadow:0 0 11px #4aff9290}
+.cinematic #tabs button[aria-pressed=true]:after{box-shadow:0 -1px 12px #63ff8f33}
+.cinematic :is(button,input,select):focus-visible{outline-color:var(--light)}
+.cinematic :is(#loop,#stage button,#formats button,#fps button,#ratios button,#mask)[aria-pressed=true],.cinematic #stage #music.active,.cinematic .note{background:#1c3426;color:var(--light);border-color:#52fc8349}
+.cinematic :is(output,#glyphPreview,#outputInfo){background:#0b100d}
+.cinematic option{background:#151e18}
+.cinematic .secondary:hover{background:#2b3830}
+.cinematic :is(#stage button,.ratio){background-color:#121b17d6}
+.cinematic input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--fill),#36473e var(--fill))}
+#swatches button{width:26px;min-width:0}
+#swatches button:before{width:20px;height:20px}
+.consoleTitle{display:flex;align-items:center;gap:8px;color:var(--light);font-weight:600}
+#modeName{color:var(--muted);font:500 .72rem var(--mono);letter-spacing:.13em}
+#cinema [data-ranges]{margin:8px 0}
+#captionRow{margin-top:11px;gap:5px;font-size:.86rem;color:var(--muted)}
+#caption{font:500 .88rem/1.65 var(--mono),Arabic;color:var(--light);background:#0a100c}
+@media(min-width:861px) and (max-width:1220px){#swatches button:before{width:19px;height:19px}}
+@media(max-width:500px){#cinema .row{min-height:28px}#cinema [data-ranges]{margin:3px 0}#cinema .row+.row{margin-top:4px}}

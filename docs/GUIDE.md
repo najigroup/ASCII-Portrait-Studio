@@ -15,6 +15,12 @@ On GitHub, choose **Code → Download ZIP**. Extract the archive and double-clic
 3. Pick an effect, palette and characters. Adjust the crop and detail. Drag the comparison divider to check the original.
 4. Click the playing portrait to create ripples. Pause for a still export. Use the project menu to save your work before closing the tab and reopen it later.
 
+### Green cinematic effects
+
+Start with **Cipher Rain** for falling code, **Face Scan** for a moving scanner or **Ghost Signal** for a distorted transmission. Select **Adjust → Hacker mode**. Try a code density of 70%, switch off **CRT scanlines** for a cleaner image or edit **Terminal message**. Turning off **Terminal overlay** hides the readout, including the face markers. To center the scanner, adjust the face points in **Media**.
+
+The terminal and progress numbers are decorative. PNG, GIF, MP4, WebM and interactive HTML include the effects. SVG and TXT preserve the portrait letters only. Open old projects in this version. Use version 2.1 or later for newly saved projects.
+
 ### Camera and sound
 
 - The camera needs permission and uses video only. Stopping it or hiding the tab releases the camera and keeps a still frame. If access is blocked, open a recorded clip.
@@ -47,6 +53,12 @@ On GitHub, choose **Code → Download ZIP**. Extract the archive and double-clic
 
 ۴. هنگام پخش روی چهره کلیک کن تا موج بسازی. برای عکس ثابت، پخش را روی تصویر دلخواهت متوقف کن. برای ادامهٔ کار در آینده، پیش از بستن صفحه کارت را از منوی پروژه ذخیره کن.
 
+### افکت‌های سینمایی سبز
+
+برای ریزش حروف «باران کُد»، برای خط متحرک «اسکن چهره» و برای تصویر لرزان «سیگنال شبح» را انتخاب کن. در «تنظیمات» زیر «حالت هکری» می‌توانی تراکم کُدها، خطوط مانیتور و متن ترمینال را تغییر بدهی. برای تنظیم جای اسکن، نقاط چهره را در بخش «رسانه» اصلاح کن.
+
+نوشته‌ها و درصدهای ترمینال نمایشی‌اند. تصویر PNG، ویدیو، GIF و فایل تعاملی HTML افکت کامل را نشان می‌دهند. در SVG و TXT فقط حروف پرتره ذخیره می‌شوند. پروژه‌های قبلی را می‌توانی باز کنی. برای پروژه‌های تازه از نسخهٔ ۲.۱ یا جدیدتر استفاده کن.
+
 ### کمره و صدا
 
 - کمره با اجازهٔ تو فقط تصویر می‌گیرد. وقتی کمره را خاموش می‌کنی یا به زبانهٔ دیگری می‌روی، کمره قطع می‌شود و یک تصویر ثابت باقی می‌ماند. اگر مرورگر اجازه نداد، یک ویدیوی ضبط‌شده را باز کن.
@@ -75,6 +87,12 @@ On GitHub, choose **Code → Download ZIP**. Extract the archive and double-clic
 2. Попробуйте автоматическую разметку лица. Для ручной коррекции укажите центр глаза слева на экране, затем справа и нижнюю точку подбородка. Примените изменения.
 3. Выберите эффект, палитру и символы. Настройте кадрирование и детализацию. В режиме сравнения передвиньте разделитель, чтобы увидеть оригинал.
 4. Во время воспроизведения нажмите на портрет, чтобы пустить волну. Для снимка поставьте анимацию на паузу. В меню проекта можно сохранить работу и открыть её позже.
+
+### Зелёные киноэффекты
+
+Выберите **Cipher Rain** для дождя из символов, **Face Scan** для сканирования лица или **Ghost Signal** для помех и двойного изображения. В разделе **Adjust → Hacker mode** настройте плотность символов, включите или отключите полосы ЭЛТ и измените надпись терминала. Для точного расположения рамки укажите точки лица в разделе **Media**.
+
+Терминал и проценты на экране декоративные. Эффекты сохраняются в PNG, GIF, MP4, WebM и интерактивном HTML. SVG и TXT содержат только символы портрета. Старые проекты можно открыть в новой версии. Для новых проектов потребуется версия 2.1 или выше.
 
 ### Камера и звук
 

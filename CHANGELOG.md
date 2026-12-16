@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0
+
+- Start in a neon green editor with Cipher Rain, Face Scan and Ghost Signal. Classic retains the original amber look.
+- Adjust code density, toggle CRT scanlines and the terminal overlay, and type a custom message in English or Dari.
+- Export the complete effect as an image, video, GIF or interactive HTML file. SVG and TXT continue to contain the letters only.
+- Open earlier version 2 projects with their previous effects and colors. New project settings include the terminal message.
+- Test animation timing, loop endpoints, project compatibility and new controls with the offline test suite.
+
 ## 2.0.0
 
 - Open local videos, use a webcam or freeze a camera frame. Add a soundtrack and let the animation respond to the beat.

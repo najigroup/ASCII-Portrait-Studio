@@ -4,9 +4,19 @@
 
 Turn a photo, video or webcam feed into an animated portrait drawn with letters. Type a phrase, choose an effect and let the letters move to a music track. The entire editor runs locally in **one HTML file**.
 
-**[Download ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip)** · [English](docs/GUIDE.md#english) · [دری](docs/GUIDE.md#dari) · [Русский](docs/GUIDE.md#russian) · [Changes in 2.0.0](CHANGELOG.md)
+**[Download ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip)** · [English](docs/GUIDE.md#english) · [دری](docs/GUIDE.md#dari) · [Русский](docs/GUIDE.md#russian) · [Changes in 2.1.0](CHANGELOG.md)
 
-<p align="center"><img src="docs/preview.gif" width="640" alt="A fictional face in orange letters with Matrix Rain, Hologram and Glitch effects"></p>
+<p align="center"><img src="docs/preview.gif" width="640" alt="An animated green ASCII portrait with falling code, a scanning line and signal distortion"></p>
+
+## Neon green cinema
+
+The studio opens in **Cipher Rain**. Select one of the first three effects, then use **Adjust → Hacker mode** to control the density of the code, turn off the CRT lines or hide the terminal overlay. Replace **ACCESS GRANTED** with your own message. The console is a visual effect rendered locally.
+
+| Cipher Rain | Face Scan | Ghost Signal |
+| :---: | :---: | :---: |
+| [![Falling neon characters](docs/gallery/cipher.jpg)](docs/gallery/cipher.jpg) | [![Circular face scan](docs/gallery/trace.jpg)](docs/gallery/trace.jpg) | [![Green video ghosting](docs/gallery/signal.jpg)](docs/gallery/signal.jpg) |
+
+Choose **Classic** to return to the original amber look. All 19 effects work with local photos, videos and the webcam.
 
 ## Start offline
 
@@ -25,9 +35,11 @@ No server, installation, account, API key or connection is needed after download
 
 از «انتخاب فایل» یک عکس یا ویدیو باز کن. در بخش «حروف» متن دلخواهت را بنویس و یک افکت انتخاب کن. برای ادامهٔ کار در آینده، از منوی «پروژه» گزینهٔ «ذخیرهٔ پروژه» را بزن. برای گرفتن عکس یا ویدیوی نهایی از «ذخیره» استفاده کن.
 
+در «تنظیمات» بخش «حالت هکری» را باز کن. در سه افکت نخست می‌توانی تراکم کُدها، خطوط مانیتور و متن ترمینال را تغییر بدهی. برای برگشت به رنگ نارنجی، «کلاسیک» را انتخاب کن.
+
 </div>
 
-## Effect gallery
+## More effects
 
 The same sample portrait appears in every tile. Click a thumbnail to inspect the letters.
 

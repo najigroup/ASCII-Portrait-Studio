@@ -13,10 +13,12 @@ window.GlyphProject = (() => {
   const flag = x => typeof x === 'boolean';
   const color = x => typeof x === 'string' && /^#[\da-f]{6}$/i.test(x);
   const checks = {
-    palette: oneOf('ember', 'pearl', 'mint', 'sky', 'iris', 'rose', 'photo', 'gradient'),
+    palette: oneOf('phosphor', 'ember', 'pearl', 'mint', 'sky', 'iris', 'rose', 'photo', 'gradient'),
     chars: oneOf('classic', 'binary', 'minimal', 'code', 'latin', 'russian', 'dari', 'pashto', 'custom'),
-    effect: oneOf('classic', 'matrix', 'glitch', 'reveal', 'burst', 'hologram', 'parallax',
+    effect: oneOf('cipher', 'trace', 'signal', 'classic', 'matrix', 'glitch', 'reveal', 'burst', 'hologram', 'parallax',
       'dna', 'terminal', 'typewriter', 'wave', 'orbit', 'prism', 'embers', 'scan', 'echo'),
+    hud: flag, crt: flag, density: range(0, 1),
+    caption: x => typeof x === 'string' && Array.from(x).length <= 40 && !/[\u0000-\u001f]/.test(x),
     font: oneOf('mono', 'sans', 'serif', 'arabic', 'custom'),
     text: x => typeof x === 'string' && Array.from(x).length <= 64 && !/[\u0000-\u001f]/.test(x),
     colorA: color, colorB: color, detail: range(50, 175), contrast: range(.5, 2),

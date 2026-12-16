@@ -3,8 +3,8 @@
   const {$,all,t,label,pressed,fill,icon,effects,translate,sync,toast,download}=GlyphUI;
   const M=GlyphMedia, P=GlyphProject, V=GlyphVision;
   const defaults=Object.freeze({
-    palette:'ember',chars:'classic',detail:116,contrast:1,motion:1,speed:1,glow:.75,particles:true,gaze:true,
-    cutout:false,effect:'classic',text:'GLYPH',font:'mono',colorA:'#ff4f1f',colorB:'#fff0af',brightness:1,
+    palette:'phosphor',chars:'classic',detail:116,contrast:1,motion:1,speed:1,glow:.75,particles:true,gaze:true,
+    cutout:false,effect:'cipher',hud:true,crt:true,density:.72,caption:'ACCESS GRANTED',text:'GLYPH',font:'mono',colorA:'#ff4f1f',colorB:'#fff0af',brightness:1,
     sharpness:1,size:1,zoom:1,panX:0,panY:0,rotate:0,beat:0,loop:true,duration:6,aspect:'16:9',
     resolution:1080,fps:24,transparent:false,format:'mp4'
   });
@@ -150,6 +150,7 @@
   all('[data-key]').forEach(btn=>btn.onclick=()=>{
     const {key,value}=btn.dataset;
     change(key,key==='fps'?Number(value):value);
+    if(key==='effect'&&effects[value]==='phosphor'&&!isSmall.matches)tab('look',false);
     if(key==='effect')btn.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
   });
   function tab(name,open=true){
@@ -165,7 +166,7 @@
   isSmall.onchange=closeDrawer;
   $('reset').onclick=()=>{
     remember();
-    const keys={look:'palette detail contrast brightness sharpness glow speed motion duration particles gaze colorA colorB effect',
+    const keys={look:'palette detail contrast brightness sharpness glow speed motion duration particles gaze colorA colorB effect hud crt density caption',
       letters:'text size chars font detail',crop:'aspect rotate zoom panX panY cutout',source:''};
     for(const key of keys[activeTab].split(' '))if(key)config[key]=defaults[key];
     if(activeTab==='crop')mask=null;
