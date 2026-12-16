@@ -26,3 +26,17 @@ Glyph-Portrait*.html
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Local projects may include personal media
+*.glyph.json
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+!docs/preview.gif
+!docs/gallery/*.jpg
+
+Glyph-*.html
+Glyph-*.svg
+Glyph-*.txt

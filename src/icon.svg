@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="#ff762e"><path d="M12 1h5v5h-5zM18 1h5v5h-5zM24 1h4v5h-4zM7 7h5v5H7zM13 7h5v5h-5zM19 7h5v5h-5zM25 7h5v5h-5zM3 13h5v5H3zM9 13h5v5H9zM2 19h5v5H2zM8 19h5v5H8zM17 17h5v5h-5zM23 17h5v5h-5zM29 17h5v5h-5zM5 25h5v5H5zM11 25h5v5h-5zM22 23h5v5h-5zM28 23h5v5h-5zM12 31h5v4h-5zM18 30h5v5h-5zM24 29h5v5h-5z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="#ff803d">
+ <defs>
+  <rect id="a" width="5" height="5" rx=".7"/>
+  <rect id="b" width="3.3" height="3.3" x=".85" y=".85" rx=".6"/>
+  <g id="row"><use href="#a"/><use href="#a" x="6"/><use href="#a" x="12"/></g>
+ </defs>
+ <g transform="translate(.5 .5)">
+  <use href="#row" x="12"/><use href="#b" x="30"/>
+  <use href="#b" y="6"/><use href="#row" x="6" y="6"/><use href="#a" x="24" y="6"/><use href="#a" x="30" y="6"/><use href="#b" x="36" y="6"/>
+  <use href="#a" y="12"/><use href="#a" x="6" y="12"/><use href="#b" x="12" y="12"/>
+  <use href="#a" y="18"/><use href="#a" x="6" y="18"/><use href="#row" x="18" y="18"/><use href="#a" x="36" y="18"/>
+  <use href="#a" y="24"/><use href="#a" x="6" y="24"/><use href="#b" x="12" y="24"/><use href="#a" x="30" y="24"/><use href="#a" x="36" y="24"/>
+  <use href="#b" y="30"/><use href="#row" x="6" y="30"/><use href="#a" x="24" y="30"/><use href="#a" x="30" y="30"/><use href="#b" x="36" y="30"/>
+  <use href="#b" x="6" y="36"/><use href="#row" x="12" y="36"/><use href="#b" x="30" y="36"/>
+ </g>
+</svg>

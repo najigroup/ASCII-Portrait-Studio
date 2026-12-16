@@ -3,111 +3,194 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070708">
-  <meta name="description" content="Create a moving ASCII portrait from a photo. All processing happens in your browser.">
-  <title>Glyph | ASCII Portrait Studio</title>
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="Create and export moving ASCII portraits from photos, videos and a webcam. Processing stays in your browser.">
+  <title>Glyph 2 • ASCII Portrait Studio</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
   <script defer src="portrait.js"></script>
   <script defer src="cinematic.js"></script>
+  <script defer src="gif.js"></script>
   <script defer src="capture.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="vision.js"></script>
   <script defer src="portable.js"></script>
   <script defer src="sample.js"></script>
+  <script defer src="interface.js"></script>
+  <script defer src="exporter.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
-  <canvas id="portrait" data-label="portrait"></canvas>
   <header>
-    <div class="brand"><img src="icon.svg" width="36" height="36" alt="">Glyph<span>ASCII Portrait Studio</span></div>
+    <div class="brand"><img src="icon.svg" width="32" height="32" alt=""><b>Glyph</b><span>ASCII Portrait Studio</span></div>
+    <div class="projectTools">
+      <button id="project" class="withLabel" aria-expanded="false" aria-controls="projectMenu" data-label="project"><i data-i="folder"></i><span data-t="project"></span><i data-i="chevron"></i></button>
+      <span class="divider"></span>
+      <button data-label="undo" class="icon" id="undo" disabled><i data-i="undo"></i></button>
+      <button data-label="redo" class="icon" id="redo" disabled><i data-i="redo"></i></button>
+    </div>
     <nav>
       <button id="lang" data-label="switchLang"><i data-i="globe"></i><span>EN</span></button>
       <button id="help" class="icon" data-label="help"><i data-i="help"></i></button>
-      <span class="sep"></span>
-      <button id="upload" class="secondary action" data-label="upload"><i data-i="upload"></i><span data-t="upload"></span></button>
-      <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp" hidden>
-      <button id="export" class="primary action" data-label="export" aria-expanded="false" aria-controls="saveMenu"><i data-i="download"></i><span data-t="export"></span></button>
+      <span class="divider"></span>
+      <button class="action secondary" id="upload" data-label="upload"><i data-i="upload"></i><span data-t="upload"></span></button>
+      <button class="action primary" id="export" data-label="export"><i data-i="download"></i><span data-t="export"></span></button>
     </nav>
   </header>
-
-  <div id="viewfinder" aria-hidden="true">
-    <i></i><i></i><i></i><i></i>
-    <div class="readout"><b></b><span id="status">LIVE</span><em></em><span id="size"></span></div>
+  <div class="inputs" hidden>
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp,video/*">
+    <input id="audioFile" type="file" accept="audio/*">
+    <input id="projectFile" type="file" accept=".json,.glyph,application/json">
+    <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2">
   </div>
-
-  <footer>
-    <button id="compare" data-label="compare" aria-haspopup="dialog">
-      <img alt="" id="thumb"><span data-t="original"></span><i data-i="eye"></i>
-    </button>
-    <div id="dock">
-      <div id="controls" role="group" data-label="toolbar">
-        <button id="play" class="icon" data-label="pause"><i data-i="pause"></i></button>
-        <button id="replay" class="icon" data-label="replay"><i data-i="replay"></i></button>
-        <span class="sep"></span>
-        <div id="swatches" role="group" data-label="palette">
-          <button data-color="ember" data-label="ember" style="--swatch:#ff762e" aria-pressed="true"></button>
-          <button data-color="pearl" data-label="pearl" style="--swatch:#eeeef0"></button>
-          <button data-color="mint" data-label="mint" style="--swatch:#54ec9d"></button>
-          <button data-color="sky" data-label="sky" style="--swatch:#54b8ff"></button>
-          <button data-color="iris" data-label="iris" style="--swatch:#b38aff"></button>
-          <button data-color="rose" data-label="rose" style="--swatch:#ff679a"></button>
-          <button data-color="photo" data-label="photo" style="--swatch:conic-gradient(#ff8c56,#ffdc6b,#69e993,#5fcaf5,#9a80ff,#fb638d,#ff8c56)"></button>
+  <aside class="panel localized" id="projectMenu" hidden>
+    <button id="open"><i data-i="folder"></i><span data-t="open"></span></button>
+    <button id="save"><i data-i="save"></i><span data-t="save"></span></button>
+    <button id="sample"><i data-i="picture"></i><span data-t="sample"></span></button>
+    <button id="help2"><i data-i="help"></i><span data-t="help"></span></button>
+    <p data-t="projectPrivacy"></p>
+  </aside>
+  <div id="editor">
+    <main>
+      <div id="stage">
+        <div id="frame">
+          <canvas id="portrait" data-label="portrait"></canvas>
+          <div id="original" hidden><canvas id="before"></canvas><div id="split"><i data-i="split"></i></div><input type="range" min="0" max="100" value="50" id="compareRange" data-label="compare"></div>
         </div>
-        <span class="sep"></span>
-        <button id="tune" class="icon" data-label="tune" aria-expanded="false" aria-controls="settings"><i data-i="sliders"></i></button>
-        <button id="full" class="icon" data-label="full"><i data-i="full"></i></button>
+        <div id="stageTop">
+          <span class="meter"><b></b><span id="status">LIVE</span><em></em><span id="gridSize"></span></span>
+          <div class="viewActions">
+            <button id="compare" data-label="compare" aria-pressed="false"><i data-i="split"></i><span data-t="compare"></span></button>
+            <button id="full" class="icon" data-label="full"><i data-i="full"></i></button>
+          </div>
+        </div>
+        <button id="exitFull" hidden class="icon" data-label="exitFull"><i data-i="exit"></i></button>
+        <div id="stageBottom">
+          <div id="mediaShortcuts">
+            <button id="camera" data-label="camera" aria-pressed="false"><i data-i="video"></i><span data-t="camera"></span></button>
+            <button id="music" data-label="music"><i data-i="music"></i><span data-t="music"></span><b id="beat" hidden></b></button>
+          </div>
+          <label class="select ratio"><i data-i="ratio"></i><select data-prop="aspect" data-label="aspect"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select><i data-i="chevron"></i></label>
+        </div>
       </div>
-      <div class="hint"><i data-i="mouse"></i><span data-t="hint"></span></div>
-    </div>
-    <button id="calibrate" class="secondary" data-label="align"><i data-i="face"></i><span data-t="align"></span></button>
-  </footer>
-
-  <aside id="settings" class="panel localized" hidden>
-    <div class="panelHead"><h2 data-t="tune"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
-    <label class="row"><span data-t="chars"></span>
-      <span class="select"><select id="chars" dir="ltr">
-        <option value="classic">Aa #@%</option><option value="minimal">. : * # @</option>
-        <option value="binary">01 001</option><option value="code">&lt;/&gt; { }</option>
-      </select><i data-i="chevron"></i></span>
-    </label>
-    <div id="ranges"></div>
-    <div class="switches">
-      <label class="row"><span data-t="particles"></span><input id="particles" type="checkbox" checked></label>
-      <label id="gazeRow" class="row"><span data-t="gaze"></span><input id="gaze" type="checkbox" checked></label>
-      <label id="cutoutRow" class="row" hidden><span data-t="cutout"></span><input id="cutout" type="checkbox"></label>
-    </div>
-    <div class="row tail">
-      <button id="reset"><i data-i="replay"></i><span data-t="reset"></span></button>
-      <button id="helpMobile" class="icon" data-label="help"><i data-i="help"></i></button>
-      <button id="sample" hidden><span data-t="sample"></span></button>
-    </div>
-  </aside>
-
-  <aside id="saveMenu" class="panel localized" hidden>
-    <div class="panelHead"><h2 data-t="saveAs"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
-    <button id="png" class="choice"><i data-i="picture"></i><span><strong data-t="png"></strong><small id="imageSize" dir="ltr"></small></span></button>
-    <button id="video" class="choice"><i data-i="video"></i><span><strong data-t="video"></strong><small data-t="videoHelp"></small></span></button>
-    <button id="html" class="choice"><i data-i="code"></i><span><strong data-t="html"></strong><small data-t="htmlHelp"></small></span></button>
-  </aside>
-
+      <div id="transport">
+        <button id="replay" class="icon" data-label="replay"><i data-i="replay"></i></button>
+        <button id="play" class="icon" data-label="pause"><i data-i="pause"></i></button>
+        <span class="time" id="elapsed">00:00</span>
+        <input id="scrub" data-label="seek" type="range" min="0" max="6" step=".01" value="0">
+        <span class="time" id="end">00:06</span>
+        <button id="loop" class="icon" data-label="loop" aria-pressed="true"><i data-i="loop"></i></button>
+        <button id="speedCycle" data-label="speed" class="speedBtn">1×</button>
+      </div>
+      <section id="effects">
+        <div class="sectionHead">
+          <h2><i data-i="stack"></i><span data-t="effects"></span><small>16</small></h2>
+          <div class="scrollButtons"><button id="previous" class="icon" data-label="previous"><i data-i="left"></i></button><button id="next" class="icon" data-label="next"><i data-i="right"></i></button></div>
+        </div>
+        <div id="strip" role="group" data-label="effects"></div>
+      </section>
+    </main>
+    <aside id="inspector">
+      <div id="tabs" role="group" data-label="tools">
+        <button data-tab="look" aria-pressed="true"><i data-i="sliders"></i><span data-t="look"></span></button>
+        <button data-tab="letters" aria-pressed="false"><i data-i="letters"></i><span data-t="letters"></span></button>
+        <button data-tab="crop" aria-pressed="false"><i data-i="crop"></i><span data-t="crop"></span></button>
+        <button data-tab="source" aria-pressed="false"><i data-i="picture"></i><span data-t="source"></span></button>
+      </div>
+      <div id="drawer" class="localized">
+        <div id="drawerHead"><h2 id="toolTitle"></h2><button id="reset" data-label="reset"><i data-i="replay"></i><span data-t="reset"></span></button><button class="icon" id="collapse" data-label="close"><i data-i="close"></i></button></div>
+        <section id="look" class="tool">
+          <div class="block">
+            <div class="row"><strong data-t="palette"></strong><span id="colorName" class="muted"></span></div>
+            <div id="swatches" dir="ltr"></div>
+            <div class="row" id="gradient" hidden><label><span data-t="low"></span><input type="color" data-prop="colorA"></label><label><span data-t="high"></span><input type="color" data-prop="colorB"></label></div>
+          </div>
+          <div class="block" data-ranges="detail brightness contrast sharpness glow"></div>
+          <div class="block"><strong data-t="animation"></strong><div data-ranges="motion speed duration"></div>
+            <label class="row"><span data-t="particles"></span><input type="checkbox" data-prop="particles"></label>
+            <label class="row"><span data-t="gaze"></span><input type="checkbox" data-prop="gaze"></label>
+          </div>
+        </section>
+        <section id="letters" class="tool" hidden>
+          <div class="block">
+            <label class="stack"><strong data-t="chars"></strong><span class="select"><select data-prop="chars" id="chars"></select><i data-i="chevron"></i></span></label>
+            <div id="glyphPreview" dir="auto"></div>
+            <label class="stack"><span data-t="text"></span><input id="customText" dir="auto" maxlength="64" type="text" data-prop="text" autocomplete="off"></label>
+            <p data-t="customHelp"></p>
+          </div>
+          <div class="block">
+            <label class="stack"><strong data-t="font"></strong><span class="select"><select data-prop="font" id="font"></select><i data-i="chevron"></i></span></label>
+            <button class="secondary wide" id="importFont"><i data-i="upload"></i><span data-t="importFont"></span></button>
+            <p id="fontStatus">TTF · OTF · WOFF · WOFF2</p>
+            <div data-ranges="size detail"></div>
+          </div>
+        </section>
+        <section id="crop" class="tool" hidden>
+          <div class="block">
+            <strong data-t="aspect"></strong><div id="ratios" dir="ltr"></div>
+            <div class="row"><button id="ccw" class="secondary"><i data-i="rotate"></i>90°</button><button id="cw" class="secondary"><i data-i="rotate"></i>90°</button><span id="angle"></span></div>
+          </div>
+          <div class="block" data-ranges="zoom panX panY"></div>
+          <div class="block">
+            <strong data-t="background"></strong>
+            <label class="row"><span data-t="cutout"></span><input type="checkbox" data-prop="cutout"></label>
+            <button id="mask" class="wide secondary" aria-pressed="false"><i data-i="cut"></i><span data-t="mask"></span></button>
+            <p id="maskHelp" data-t="maskHelp"></p>
+          </div>
+        </section>
+        <section id="source" class="tool" hidden>
+          <div class="block">
+            <div class="row clip"><canvas id="thumb" width="120" height="120"></canvas><div><strong id="sourceName"></strong><small id="sourceSize" dir="ltr"></small></div></div>
+            <button id="change" class="wide secondary"><i data-i="upload"></i><span data-t="change"></span></button>
+            <button id="live" class="wide secondary"><i data-i="video"></i><span data-t="camera"></span></button>
+          </div>
+          <div class="block">
+            <strong data-t="align"></strong>
+            <p id="faceState"></p>
+            <button class="wide secondary" id="auto"><i data-i="scan"></i><span data-t="auto"></span></button>
+            <button class="wide secondary" id="manual"><i data-i="face"></i><span data-t="manual"></span></button>
+          </div>
+          <div class="block">
+            <strong data-t="music"></strong>
+            <p id="audioName" data-t="soundHint"></p>
+            <button class="wide secondary" id="track"><i data-i="music"></i><span data-t="addTrack"></span></button>
+            <button class="wide secondary" id="removeTrack" hidden data-t="removeTrack"></button>
+            <label class="row" id="muteRow" hidden><span data-t="mute"></span><input id="mute" type="checkbox"></label>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
   <dialog id="guide" class="panel localized">
     <div class="panelHead"><h2 data-t="help"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
-    <p data-t="guide"></p>
-    <div id="keys"></div>
+    <p data-t="guide"></p><div id="keys"></div>
     <div class="note"><i data-i="lock"></i><span data-t="privacy"></span></div>
   </dialog>
   <dialog id="setup" class="panel localized">
     <div class="panelHead"><h2 data-t="align"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
     <p id="step" aria-live="polite"></p>
-    <div id="mapping"><img id="calPhoto" draggable="false" alt=""><div id="marks"></div></div>
-    <div class="row setupActions"><button id="undo" class="secondary"><i data-i="undo"></i><span data-t="undo"></span></button><button id="apply" class="primary"><span data-t="apply"></span></button></div>
+    <div id="mapping"><canvas id="calPhoto"></canvas><div id="marks"></div></div>
+    <div class="row setupActions"><button id="back" class="secondary"><i data-i="undo"></i><span data-t="undo"></span></button><button id="apply" class="primary" data-t="apply"></button></div>
   </dialog>
-  <dialog id="originalView" class="localized">
-    <img id="photoView" alt="">
-    <button class="icon close" data-label="close"><i data-i="close"></i></button>
-    <p data-t="original"></p>
+  <dialog id="output" class="panel localized">
+    <div class="panelHead"><h2 data-t="saveAs"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
+    <div id="formats" dir="ltr"></div>
+    <div id="dimensions">
+      <div class="row selectRow">
+        <label class="stack"><span data-t="resolution"></span><span class="select"><select data-prop="resolution" dir="ltr"><option value="720">720p</option><option value="1080">1080p</option><option value="1440">2K • 1440p</option><option value="2160">4K • 2160p</option></select><i data-i="chevron"></i></span></label>
+        <label class="stack"><span data-t="aspect"></span><span class="select"><select data-prop="aspect" dir="ltr"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select><i data-i="chevron"></i></span></label>
+      </div>
+    </div>
+    <div id="videoOptions">
+      <div data-ranges="duration"></div>
+      <div class="row" id="fpsRow"><span data-t="fps"></span><div id="fps" dir="ltr"></div></div>
+      <label class="row"><span data-t="loop"></span><input type="checkbox" data-prop="loop"></label>
+    </div>
+    <label class="row" id="alphaRow"><span data-t="transparent"></span><input type="checkbox" data-prop="transparent"></label>
+    <div id="outputInfo" dir="ltr"></div><p id="formatHint"></p>
+    <button id="render" class="primary wide"><i data-i="download"></i><span data-t="export"></span><b id="formatName" dir="ltr"></b></button>
   </dialog>
-  <div id="record" class="localized panel" hidden><span data-t="recording"></span><progress max="1" value="0"></progress><button id="cancel" data-t="cancel"></button></div>
-  <button class="icon" id="exitFull" data-label="exitFull" hidden><i data-i="exit"></i></button>
+  <dialog id="record" class="panel localized"><h2 data-t="recording"></h2><div class="row"><progress max="1" value="0"></progress><span id="progressValue">0%</span></div><p data-t="keep"></p><button class="secondary wide" id="cancel" data-t="cancel"></button></dialog>
   <div id="drop" hidden><i data-i="upload"></i><span data-t="drop"></span></div>
   <div id="toast" class="localized" role="status" hidden></div>
 </body>

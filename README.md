@@ -1,63 +1,87 @@
+<p align="center"><img src="src/icon.svg" width="56" alt="Glyph"></p>
+
 # ASCII Portrait Studio
 
-Glyph turns a photo into a moving ASCII portrait on your computer. Open one HTML file, move the cursor to guide the eyes and click to send ripples through the letters.
+Turn a photo, video or webcam feed into an animated portrait drawn with letters. Type a phrase, choose an effect and let the letters move to a music track. The entire editor runs locally in **one HTML file**.
 
-**[Download ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip)** · **[راهنمای دری](#dari)** · English and Dari · Runs offline
+**[Download ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip)** · [English](docs/GUIDE.md#english) · [دری](docs/GUIDE.md#dari) · [Русский](docs/GUIDE.md#russian) · [Changes in 2.0.0](CHANGELOG.md)
 
-![A fictional portrait rendered with amber ASCII characters](docs/portrait.jpg)
+<p align="center"><img src="docs/preview.gif" width="640" alt="A fictional face in orange letters with Matrix Rain, Hologram and Glitch effects"></p>
 
-## Run offline
+## Start offline
 
-1. On GitHub, choose **Code → Download ZIP** and extract the archive.
-2. Double-click **index.html** in the top-level folder. Use a recent desktop browser such as Chrome or Edge. This file includes the code, fonts and a fictional sample portrait. You can move it to another folder or computer by itself.
-3. Choose **EN** for English, then **Choose photo**. You can also drag a JPG, PNG or WebP onto the canvas.
-4. Choose **Set face points** and click the centers of the eyes in screen order, left then right. Select the bottom of the chin and press **Apply**.
+1. Download the ZIP, extract it and double-click **index.html** in the top folder. You can also move that file alone to another computer.
+2. Choose **EN** to switch from Dari to English. Drag a portrait onto the canvas or click **Import**. The built-in sample is ready to try.
+3. Pick an effect. Use **Type** to draw the face with your own words. Use **Frame** to crop, rotate or remove a simple background. Drag the divider under **Compare** to check your changes.
+4. Save an editable file with **Project → Save project** or choose **Export** for a finished portrait.
 
-The program runs locally after download. It needs no web hosting, API keys, package installation or internet connection. If your browser shows the code on GitHub, download it and open the saved file on your computer.
+No server, installation, account, API key or connection is needed after download. A recent desktop browser such as Chrome or Edge is recommended. Webcam capture requires browser permission. If the browser restricts camera access for local files, import a photo or recorded clip.
 
-## Make a portrait
+<div dir="rtl">
 
-- Use the color dots to select a palette. The multicolor dot restores the photo's own colors.
-- In **Adjustments**, choose characters, detail, contrast, speed, motion and glow. If white parts of the photo disappear, turn off **Remove white backdrop**.
-- Press **Space** to play or pause, **R** to replay, **C** to set face points, **D** to see the original, **F** for full screen and **S** to save a PNG. Playback begins paused when reduced motion is enabled.
+## اجرای محلی
 
-## Export and privacy
+فایل ZIP را دانلود کن و از حالت فشرده بیرون بکش. در پوشهٔ اصلی روی **index.html** دو بار کلیک کن. پس از دانلود به انترنت، نصب برنامه یا سرور نیاز نداری.
 
-| Format | What you get |
+از «انتخاب فایل» یک عکس یا ویدیو باز کن. در بخش «حروف» متن دلخواهت را بنویس و یک افکت انتخاب کن. برای ادامهٔ کار در آینده، از منوی «پروژه» گزینهٔ «ذخیرهٔ پروژه» را بزن. برای گرفتن عکس یا ویدیوی نهایی از «ذخیره» استفاده کن.
+
+</div>
+
+## Effect gallery
+
+The same sample portrait appears in every tile. Click a thumbnail to inspect the letters.
+
+| Classic | Matrix Rain | Glitch | Human to ASCII |
+| :---: | :---: | :---: | :---: |
+| [![Classic](docs/gallery/classic.jpg)](docs/gallery/classic.jpg) | [![Matrix Rain](docs/gallery/matrix.jpg)](docs/gallery/matrix.jpg) | [![Glitch](docs/gallery/glitch.jpg)](docs/gallery/glitch.jpg) | [![Human to ASCII](docs/gallery/reveal.jpg)](docs/gallery/reveal.jpg) |
+
+| Particle Burst | Hologram | 3D Parallax | DNA Helix |
+| :---: | :---: | :---: | :---: |
+| [![Particle Burst](docs/gallery/burst.jpg)](docs/gallery/burst.jpg) | [![Hologram](docs/gallery/hologram.jpg)](docs/gallery/hologram.jpg) | [![3D Parallax](docs/gallery/parallax.jpg)](docs/gallery/parallax.jpg) | [![DNA Helix](docs/gallery/dna.jpg)](docs/gallery/dna.jpg) |
+
+| Terminal | Typewriter | Wave | Orbit |
+| :---: | :---: | :---: | :---: |
+| [![Terminal](docs/gallery/terminal.jpg)](docs/gallery/terminal.jpg) | [![Typewriter](docs/gallery/typewriter.jpg)](docs/gallery/typewriter.jpg) | [![Wave](docs/gallery/wave.jpg)](docs/gallery/wave.jpg) | [![Orbit](docs/gallery/orbit.jpg)](docs/gallery/orbit.jpg) |
+
+| Prism | Embers | Scan Lines | Echo |
+| :---: | :---: | :---: | :---: |
+| [![Prism](docs/gallery/prism.jpg)](docs/gallery/prism.jpg) | [![Embers](docs/gallery/embers.jpg)](docs/gallery/embers.jpg) | [![Scan Lines](docs/gallery/scan.jpg)](docs/gallery/scan.jpg) | [![Echo](docs/gallery/echo.jpg)](docs/gallery/echo.jpg) |
+
+## Editing
+
+- **Media** detects eyes and lips on a single frame with a bundled [YuNet model](src/vision-assets/README.md). Chin placement is estimated. You can correct the three alignment points or run detection again after moving the video playhead.
+- **Adjust** changes detail, brightness, contrast, sharpness, glow, colors and motion. Add local music to drive the animation. A separate track replaces video audio.
+- **Type** includes English, Russian, Dari, Persian, Pashto, binary and symbol sets. Load your own TTF, OTF, WOFF or WOFF2 font. Each letter occupies a separate cell.
+- **Frame** offers 16:9, 9:16, 1:1 and 4:5. Automatic background removal works on stills and favors simple backgrounds. Freeze a webcam frame first.
+- **Shortcuts** include Space for playback, R for replay, F for full view, D for comparison, C for face points, Ctrl or Cmd with Z for undo and Shift with the same shortcut for redo.
+
+## Output
+
+| Format | Result |
 | --- | --- |
-| PNG | A still frame without the controls |
-| Video | A six-second clip. MP4 at 24 fps with a compatible encoder, otherwise real-time MP4 or WebM recording when supported. Keep the tab visible until the download starts. |
-| HTML | A standalone, interactive viewer with your chosen settings and an embedded copy of the photo |
+| MP4, WebM | 5 to 60 seconds at 24, 30 or 60 fps. Short-edge presets of 720, 1080, 1440 or 2160 pixels reach 3840 × 2160 at 16:9. Audio depends on browser codecs. |
+| GIF | Silent animation at up to 20 fps and 720 pixels on the longest side. Longer clips may use smaller dimensions. |
+| PNG | A still frame with optional transparency. |
+| SVG, TXT | Positioned vector characters or a plain text grid. Use a monospaced font for text. |
+| HTML | A standalone interactive portrait using one source frame. Includes that frame and any selected custom font. |
+| .glyph.json | Reopen with **Project → Open project**. Includes original media, music, font and settings. A webcam project stores a snapshot. |
 
-The studio keeps the chosen photo in memory. Refreshing the page brings back the sample. The interface language may be saved by the browser. **Anyone receiving an exported HTML portrait can recover the embedded photo.** Keep personal exports outside this repository. For sharing the rendered artwork alone, choose PNG or video.
+Keep the tab visible during recording. Video encoding depends on hardware and browser support. The real-time fallback may drop frames on slower devices. The loop setting synchronizes the generated movements. Imported audio and video can still have a visible or audible cut at their endpoints.
 
-<a id="dari"></a>
+**Privacy** · Media stays in the browser. The studio saves only the language preference in browser storage. Keep personal projects and interactive HTML files private. The Human to ASCII effect displays the original image during the transition. Review your output before sharing.
 
-## راهنمای دری
+## Development
 
-۱. [فایل ZIP پروژه](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip) را دانلود کن و از حالت فشرده بیرون بکش.
-
-۲. فایل **index.html** را با دوبار کلیک در مرورگر باز کن. پس از دانلود، به اینترنت، نصب برنامه یا سرور نیاز نداری. این فایل به‌تنهایی هم کار می‌کند.
-
-۳. «انتخاب عکس» را بزن و یک عکس واضح از نزدیک انتخاب کن. سپس در «تنظیم چهره» وسط چشم سمت چپ صفحه، وسط چشم سمت راست و پایین چانه را به‌ترتیب مشخص کن و «تأیید» را بزن.
-
-۴. ماوس را حرکت بده تا چشم‌ها دنبالش کنند. برای ایجاد موج روی چهره کلیک کن. رنگ و سرعت را از نوار پایین تنظیم کن.
-
-۵. در بخش «ذخیره» می‌توانی عکس PNG، ویدیوی شش‌ثانیه‌ای یا پرترهٔ تعاملی HTML بگیری. تا پایان ساخت ویدیو صفحه را باز نگه دار. قابلیت ذخیرهٔ ویدیو به مرورگر بستگی دارد.
-
-عکس تو به سرور فرستاده نمی‌شود. فایل HTML خروجی یک نسخه از خود عکس را هم دارد. پیش از شریک ساختن آن، این موضوع را در نظر بگیر. عکس‌ها و خروجی‌های شخصی را بیرون از پوشهٔ پروژه ذخیره کن.
-
-## For contributors
-
-Edit the files in [src](src/). Running the app requires only the prebuilt [index.html](index.html). To regenerate it after a source change, use Node.js 18 or later. The build uses only built-in modules.
+Edit the [sources](src/) and run the following commands with a recent Node.js version. No package installation is required.
 
 ```sh
 node build.mjs
 node build.mjs --check
+node tests/check.mjs
 ```
 
-The renderer lives in [portrait.js](src/portrait.js). [studio.js](src/studio.js) contains the interface strings, default settings and face calibration. [cinematic.js](src/cinematic.js) and [capture.js](src/capture.js) handle video. [portable.js](src/portable.js) creates interactive HTML exports. Keep the sample in [sample.js](src/sample.js) free of personal photos.
+[Developer guide](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Version](VERSION)
 
-## Credits
+## Credits and licenses
 
-Adapted from [Animated ASCII Portrait](https://github.com/aiwithaarzoo/animated-ASCII-portrait). This repository uses the [MIT License](LICENSE). The [upstream MIT notice](src/LICENSE-ORIGINAL.txt) is included in the standalone file. Noto Sans Arabic is bundled under the [SIL Open Font License](src/fonts/OFL.txt). The included sample and preview show a generated fictional character.
+Adapted from [Animated ASCII Portrait](https://github.com/aiwithaarzoo/animated-ASCII-portrait). The repository includes the [MIT license](LICENSE), [original MIT notice](src/LICENSE-ORIGINAL.txt), [Noto Sans Arabic font license](src/fonts/OFL.txt) and [YuNet MIT notice](src/vision-assets/LICENSE-YUNET.txt). The included sample and gallery show a generated fictional character.
