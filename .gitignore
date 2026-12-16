@@ -1,0 +1,28 @@
+# Local photos, saved portraits and other private material
+/private/
+/photos/
+/exports/
+/my-portrait.js
+Glyph-Portrait*.html
+*.jpeg
+*.jpg
+*.webp
+*.png
+*.gif
+*.avif
+*.heic
+*.mp4
+*.webm
+*.mov
+*.zip
+!docs/portrait.jpg
+
+# Local settings and credentials
+.env
+.env.*
+.openai/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
