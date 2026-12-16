@@ -14,7 +14,7 @@ window.createExportPanel = editor => {
   function refresh(){
     const c=state().config,f=c.format;
     const clip=['mp4','webm','gif'].includes(f);
-    const video=clip&&f!=='gif', sound=!M.muted&&M.audioBuffer;
+    const video=clip&&f!=='gif', sound=!M.muted&&M.hasAudio;
     const {width,height,fps}=dimensions(c);
     $('dimensions').hidden=f==='html'||f==='txt';
     $('videoOptions').hidden=!clip;
@@ -85,7 +85,7 @@ window.createExportPanel = editor => {
           else if(f==='svg')blob=new Blob([offline.toSVG()],{type:'image/svg+xml;charset=utf-8'});
         }
       }
-      if(!active.cancelled&&blob?.size)download(blob,'Glyph-'+c.effect+'.'+f);
+      if(!active.cancelled&&blob?.size)download(blob,'Glyph-'+(c.sequence?'sequence':c.effect)+'.'+f);
       else if(!active.cancelled)error='failed';
     }catch(e){
       error=e.code==='AUDIO'?'soundError':animated?'formatError':'failed';

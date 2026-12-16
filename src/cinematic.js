@@ -18,7 +18,7 @@ window.GlyphCinema = (() => {
       Math.min(48000000,width*height*4.5*Math.pow(fps/30,.72))))};
   }
 
-  // ISO BMFF with length-prefixed H.264 and an optional AAC-LC track. Use
+  // ISO BMFF with length-prefixed H.264 and an optional AAC-LC or Opus track. Use
   // a timescale divisible by all output frame rates and store metadata first.
   function mp4({width, height, fps, duration}, video, audio) {
     const box = (name, ...parts) => {
@@ -29,13 +29,19 @@ window.GlyphCinema = (() => {
     const matrix = u32(65536,0,0,0,65536,0,0,0,0x40000000);
     const ticks = Math.round(duration * audioRate);
     const clock = n => u32(0,0,audioRate,n);
-    const file = box('ftyp','isom',u32(512),'isomiso2avc1mp41');
+    const file = box('ftyp','isom',u32(512),'isomiso2avc1mp41',audio?.opus?'iso8':'');
     const movie = full('mvhd',0,clock(ticks),u32(65536),u16(256),pad(10),matrix,pad(24),u32(audio?3:2));
     const data = box('dinf',full('dref',0,u32(1),full('url ',1)));
     function sampleEntry(track) {
       if (track===video)
         return box('avc1',pad(6),u16(1),pad(16),u16(width,height),u32(72<<16,72<<16,0),
           u16(1),pad(32),u16(24,65535),box('avcC',track.config));
+      if(track.opus){
+        // dOps is big-endian and uses version zero. Mapping family 0
+        // covers the one- and two-channel streams emitted below.
+        const config=box('dOps',bytes(0,track.channels),u16(track.skip),u32(audioRate),u16(0),bytes(0));
+        return box('Opus',pad(6),u16(1),pad(8),u16(track.channels,16,0,0),u32(audioRate<<16),config);
+      }
       const desc = (kind,...parts) => {
         const payload = new Blob(parts);
         if (payload.size>=128) throw error('AUDIO','Unexpected AAC descriptor.');
@@ -47,7 +53,7 @@ window.GlyphCinema = (() => {
     }
     function makeTrack(track, offset) {
       const sound=track===audio, count=track.samples.length;
-      const unit=sound ? 1024 : audioRate/fps;
+      const unit=sound ? track.step : audioRate/fps;
       const tkhd=full('tkhd',7,u32(0,0,sound?2:1,0,ticks),pad(12),u16(sound?256:0,0),
         matrix,u32(sound?0:width<<16,sound?0:height<<16));
       const media=full('mdhd',0,clock(count*unit),u16(0x55c4,0));
@@ -58,7 +64,10 @@ window.GlyphCinema = (() => {
         sound?pad(0):full('stss',0,u32(track.keys.length,...track.keys)),
         full('stsc',0,u32(1,1,count,1)),
         full('stsz',0,u32(0,count,...track.samples.map(s=>s.size))),
-        full('stco',0,u32(1,offset)));
+        full('stco',0,u32(1,offset)),
+        // Seek with 80ms of Opus pre-roll (four 20ms packets).
+        track.opus?full('sgpd',0x01000000,'roll',u32(2,1),u16(-4)):pad(0),
+        track.opus?full('sbgp',0,'roll',u32(1,count,1)):pad(0));
       const info=box('minf',sound?full('smhd',0,pad(4)):full('vmhd',1,pad(8)),data,table);
       const trim=sound?box('edts',full('elst',0,u32(1,ticks,track.skip),u16(1,0))):pad(0);
       return box('trak',tkhd,trim,box('mdia',media,handler,info));
@@ -146,16 +155,19 @@ window.GlyphCinema = (() => {
   async function soundtrack(buffer,format,duration,job) {
     if(typeof window.AudioEncoder!=='function'||typeof window.AudioData!=='function')
       throw error('AUDIO','No offline audio encoder.');
-    const aac=format==='mp4', channels=Math.min(2,buffer.numberOfChannels), bitrate=channels*80000;
+    const channels=Math.min(2,buffer.numberOfChannels), bitrate=channels*80000;
     if(!channels||!buffer.length||!buffer.sampleRate) throw error('AUDIO','Empty soundtrack.');
-    const config={codec:aac?'mp4a.40.2':'opus',sampleRate:audioRate,numberOfChannels:channels,bitrate};
-    if(aac)config.aac={format:'aac'};
-    else config.opus={frameDuration:20000};
-    await configure(AudioEncoder,[config],'AUDIO');
+    // Some browsers encode H.264 and Opus but have no AAC encoder. Keep
+    // exact frame timestamps in this case, even on a slow rendering device.
+    const base={sampleRate:audioRate,numberOfChannels:channels,bitrate};
+    const options=[{...base,codec:'opus',opus:{frameDuration:20000}}];
+    if(format==='mp4')options.unshift({...base,codec:'mp4a.40.2',aac:{format:'aac'}});
+    const config=await configure(AudioEncoder,options,'AUDIO');
+    const aac=config.codec==='mp4a.40.2';
     job.check();
     const pcm=Array.from({length:channels},(_,i)=>buffer.getChannelData(i));
     const total=Math.round(audioRate*duration), step=aac?1024:960;
-    const track={channels,bitrate,samples:[],skip:0};
+    const track={channels,bitrate,samples:[],skip:0,step,opus:!aac};
     let failed;
     const encoder=new AudioEncoder({
       error:e=>{failed=e},

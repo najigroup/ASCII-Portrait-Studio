@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111114">
   <meta name="description" content="Create and export moving ASCII portraits from photos, videos and a webcam. Processing stays in your browser.">
-  <title>Glyph 2.1 • ASCII Portrait Studio</title>
+  <title>Glyph 2.2 • ASCII Portrait Studio</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
   <script defer src="portrait.js"></script>
@@ -40,12 +40,15 @@
   <div class="inputs" hidden>
     <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp,video/*">
     <input id="audioFile" type="file" accept="audio/*">
+    <input id="presetFile" type="file" accept=".json,.preset,application/json">
     <input id="projectFile" type="file" accept=".json,.glyph,application/json">
     <input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2">
   </div>
   <aside class="panel localized" id="projectMenu" hidden>
     <button id="open"><i data-i="folder"></i><span data-t="open"></span></button>
     <button id="save"><i data-i="save"></i><span data-t="save"></span></button>
+    <button id="openPreset"><i data-i="sliders"></i><span data-t="openPreset"></span></button>
+    <button id="savePreset"><i data-i="download"></i><span data-t="savePreset"></span></button>
     <button id="sample"><i data-i="picture"></i><span data-t="sample"></span></button>
     <button id="help2"><i data-i="help"></i><span data-t="help"></span></button>
     <p data-t="projectPrivacy"></p>
@@ -55,11 +58,13 @@
       <div id="stage">
         <div id="frame">
           <canvas id="portrait" data-label="portrait"></canvas>
+          <div id="cropSurface" hidden aria-hidden="true"></div>
           <div id="original" hidden><canvas id="before"></canvas><div id="split"><i data-i="split"></i></div><input type="range" min="0" max="100" value="50" id="compareRange" data-label="compare"></div>
         </div>
         <div id="stageTop">
           <span class="meter"><b></b><span id="status">LIVE</span><em></em><span id="gridSize"></span></span>
           <div class="viewActions">
+            <button id="editFrame" class="icon" data-label="reframe" aria-pressed="false"><i data-i="crop"></i></button>
             <button id="compare" data-label="compare" aria-pressed="false"><i data-i="split"></i><span data-t="compare"></span></button>
             <button id="full" class="icon" data-label="full"><i data-i="full"></i></button>
           </div>
@@ -85,7 +90,18 @@
       <section id="effects">
         <div class="sectionHead">
           <h2><i data-i="stack"></i><span data-t="effects"></span><small id="effectCount"></small></h2>
-          <div class="scrollButtons"><button id="previous" class="icon" data-label="previous"><i data-i="left"></i></button><button id="next" class="icon" data-label="next"><i data-i="right"></i></button></div>
+          <div class="scrollButtons">
+            <button id="romance" data-label="romance"><i data-i="heart"></i><span data-t="romance"></span></button>
+            <button id="remix" class="icon" data-label="remix"><i data-i="shuffle"></i></button>
+            <label class="select sfx"><i data-i="audio"></i><select id="quickScore" data-prop="score" data-label="score"></select><i data-i="chevron"></i></label>
+            <button id="story" aria-controls="timeline" aria-pressed="false"><i data-i="film"></i><span data-t="story"></span></button>
+            <button id="previous" class="icon" data-label="previous"><i data-i="left"></i></button><button id="next" class="icon" data-label="next"><i data-i="right"></i></button></div>
+        </div>
+        <div id="timeline" hidden role="group" data-label="story">
+          <button data-scene="0"><b>01</b><span></span></button>
+          <button data-scene="1"><b>02</b><span></span></button>
+          <button data-scene="2"><b>03</b><span></span></button>
+          <label class="select"><select id="blend" data-prop="transition" data-label="transition"></select><i data-i="chevron"></i></label>
         </div>
         <div id="strip" role="group" data-label="effects"></div>
       </section>
@@ -119,6 +135,18 @@
           </div>
         </section>
         <section id="letters" class="tool" hidden>
+          <div class="block" id="titleBox">
+            <label class="stack"><strong data-t="title"></strong><input data-prop="title" id="titleInput" type="text" maxlength="60" dir="auto" autocomplete="off"></label>
+            <p data-t="titleHint"></p>
+            <div class="noteActions">
+              <button id="nextLine" class="secondary"><i data-i="heart"></i><span data-t="nextLine"></span></button>
+              <button id="clearTitle" class="icon secondary" data-label="clearTitle"><i data-i="close"></i></button>
+            </div>
+            <div class="frameActions">
+              <label class="stack"><span data-t="style"></span><span class="select"><select data-prop="titleStyle" id="titleStyle"></select><i data-i="chevron"></i></span></label>
+              <label class="stack"><span data-t="position"></span><span class="select"><select data-prop="titlePosition" id="titlePosition"></select><i data-i="chevron"></i></span></label>
+            </div>
+          </div>
           <div class="block">
             <label class="stack"><strong data-t="chars"></strong><span class="select"><select data-prop="chars" id="chars"></select><i data-i="chevron"></i></span></label>
             <div id="glyphPreview" dir="auto"></div>
@@ -137,7 +165,15 @@
             <strong data-t="aspect"></strong><div id="ratios" dir="ltr"></div>
             <div class="row"><button id="ccw" class="secondary"><i data-i="rotate"></i>90°</button><button id="cw" class="secondary"><i data-i="rotate"></i>90°</button><span id="angle"></span></div>
           </div>
-          <div class="block" data-ranges="zoom panX panY"></div>
+          <div class="block">
+            <div class="frameActions">
+              <button id="moveFrame" class="secondary" aria-pressed="false"><i data-i="crop"></i><span data-t="reframe"></span></button>
+              <button id="autoFrame" class="secondary"><i data-i="face"></i><span data-t="fitFace"></span></button>
+            </div>
+            <p data-t="gridHint"></p>
+            <div data-ranges="zoom panX panY"></div>
+            <label class="stack"><strong data-t="cameraMove"></strong><span class="select"><select id="motionPath" data-prop="cameraMove"></select><i data-i="chevron"></i></span></label>
+          </div>
           <div class="block">
             <strong data-t="background"></strong>
             <label class="row"><span data-t="cutout"></span><input type="checkbox" data-prop="cutout"></label>
@@ -156,6 +192,10 @@
             <p id="faceState"></p>
             <button class="wide secondary" id="auto"><i data-i="scan"></i><span data-t="auto"></span></button>
             <button class="wide secondary" id="manual"><i data-i="face"></i><span data-t="manual"></span></button>
+          </div>
+          <div class="block">
+            <label class="stack"><strong data-t="score"></strong><span class="select"><select id="score" data-prop="score"></select><i data-i="chevron"></i></span></label>
+            <div id="volume" data-ranges="scoreLevel" hidden></div>
           </div>
           <div class="block">
             <strong data-t="music"></strong>

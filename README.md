@@ -4,7 +4,7 @@
 
 Turn a photo, video or webcam feed into an animated portrait drawn with letters. Type a phrase, choose an effect and let the letters move to a music track. The entire editor runs locally in **one HTML file**.
 
-**[Download ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip)** · [English](docs/GUIDE.md#english) · [دری](docs/GUIDE.md#dari) · [Русский](docs/GUIDE.md#russian) · [Changes in 2.1.0](CHANGELOG.md)
+**[Download ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip)** · [English](docs/GUIDE.md#english) · [دری](docs/GUIDE.md#dari) · [Русский](docs/GUIDE.md#russian) · [Changes in 2.2.0](CHANGELOG.md)
 
 <p align="center"><img src="docs/preview.gif" width="640" alt="An animated green ASCII portrait with falling code, a scanning line and signal distortion"></p>
 
@@ -16,7 +16,14 @@ The studio opens in **Cipher Rain**. Select one of the first three effects, then
 | :---: | :---: | :---: |
 | [![Falling neon characters](docs/gallery/cipher.jpg)](docs/gallery/cipher.jpg) | [![Circular face scan](docs/gallery/trace.jpg)](docs/gallery/trace.jpg) | [![Green video ghosting](docs/gallery/signal.jpg)](docs/gallery/signal.jpg) |
 
-Choose **Classic** to return to the original amber look. All 19 effects work with local photos, videos and the webcam.
+Choose **Classic** to return to the original amber look. All 24 effects work with local photos, videos and the webcam.
+
+## Make a short film
+
+- Turn on **3 scenes** and try **Cipher Rain**, **Wireframe** and **Vortex**. Pick an effect and palette for each third of the clip. Choose **Fade**, **Wipe** or **Cut**, or try the **Shuffle effects** icon.
+- Click **Romance** above the effects for **Heart Glow**, **Rose Petals** and **Starlight**. It keeps your title or adds a love note if the field is empty. Edit it in **Type → On-screen text** or cycle through six suggestions with **Next love note**.
+- Use **Reframe** to drag and zoom. Try **Frame → Camera motion → Dolly** for a slow zoom.
+- **Sound FX** starts off. Romance leaves audio unchanged. Try **Music box** and adjust the volume in **Media** for the preview and supported video exports.
 
 ## Start offline
 
@@ -36,6 +43,12 @@ No server, installation, account, API key or connection is needed after download
 از «انتخاب فایل» یک عکس یا ویدیو باز کن. در بخش «حروف» متن دلخواهت را بنویس و یک افکت انتخاب کن. برای ادامهٔ کار در آینده، از منوی «پروژه» گزینهٔ «ذخیرهٔ پروژه» را بزن. برای گرفتن عکس یا ویدیوی نهایی از «ذخیره» استفاده کن.
 
 در «تنظیمات» بخش «حالت هکری» را باز کن. در سه افکت نخست می‌توانی تراکم کُدها، خطوط مانیتور و متن ترمینال را تغییر بدهی. برای برگشت به رنگ نارنجی، «کلاسیک» را انتخاب کن.
+
+برای یک کلیپ سه‌صحنه‌ای، «سه صحنه» را فعال کن و «باران کُد»، «توری سه‌بعدی» و «گردباد حروف» را امتحان کن. با «تنظیم قاب» جای چهره را عوض کن و در «برش» حرکت دوربین را انتخاب کن.
+
+«عاشقانه» را از بالای افکت‌ها بزن تا «قلب نورانی»، «گلبرگ رز» و «نور ستاره‌ها» پشت سر هم پخش شوند. اگر متنی ننوشته باشی، یک جملهٔ عاشقانه اضافه می‌شود. در «حروف» زیر «متن روی تصویر» آن را تغییر بده یا «جملهٔ عاشقانهٔ بعدی» را بزن.
+
+«صدای فیلم» در آغاز خاموش است و «عاشقانه» آن را روشن نمی‌کند. برای پیش‌نمایش و ویدیو «جعبهٔ موسیقی» را امتحان کن و بلندی صدا را در «رسانه» تنظیم کن.
 
 </div>
 
@@ -71,11 +84,12 @@ The same sample portrait appears in every tile. Click a thumbnail to inspect the
 
 | Format | Result |
 | --- | --- |
-| MP4, WebM | 5 to 60 seconds at 24, 30 or 60 fps. Short-edge presets of 720, 1080, 1440 or 2160 pixels reach 3840 × 2160 at 16:9. Audio depends on browser codecs. |
+| MP4, WebM | 5 to 60 seconds at 24, 30 or 60 fps. Short-edge presets of 720, 1080, 1440 or 2160 pixels reach 3840 × 2160 at 16:9. MP4 uses AAC when available, with Opus as a fallback. Some players require AAC. |
 | GIF | Silent animation at up to 20 fps and 720 pixels on the longest side. Longer clips may use smaller dimensions. |
 | PNG | A still frame with optional transparency. |
-| SVG, TXT | Positioned vector characters or a plain text grid. Use a monospaced font for text. |
+| SVG, TXT | SVG keeps the letters and on-screen title. TXT saves only the letter grid. Use a monospaced font. |
 | HTML | A standalone interactive portrait using one source frame. Includes that frame and any selected custom font. |
+| .preset.json | Use **Project → Save preset without media or text** to share a style. Apply it with **Project → Load preset**. |
 | .glyph.json | Reopen with **Project → Open project**. Includes original media, music, font and settings. A webcam project stores a snapshot. |
 
 Keep the tab visible during recording. Video encoding depends on hardware and browser support. The real-time fallback may drop frames on slower devices. The loop setting synchronizes the generated movements. Imported audio and video can still have a visible or audible cut at their endpoints.

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { File } from 'node:buffer';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Script, createContext } from 'node:vm';
+import './score.mjs';
+import './presets.mjs';
 import { checkCinema } from './cinema.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -27,6 +29,7 @@ const page = read('index.html').replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*
     compile(code, 'index.html script ' + ++scripts);
     return '';
   });
+assert.ok(page.includes('font-family:Arabic') && page.includes('#stage{') && page.includes('[hidden]{display:none!important}'), 'Missing base CSS');
 assert.ok(scripts > 0, 'Missing inline scripts');
 const policy = page.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
 assert.match(policy, /default-src 'none'(?:;|$)/);

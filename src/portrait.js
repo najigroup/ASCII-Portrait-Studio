@@ -236,7 +236,7 @@ function createPortrait(canvas, config, onGrid, offline = false) {
   }
 
   function indexGlyphs(){
-    const photo=config.palette==='photo';
+    const photo=displayPalette==='photo';
     for(const c of cells){
       if(custom){
         const x=rtl?cols-1-c.sx:c.sx;
@@ -254,7 +254,7 @@ function createPortrait(canvas, config, onGrid, offline = false) {
   }
   function colorize(){
     if(!image||!W||!ch)return;
-    colors=ramp(has(palettes,config.palette)?palettes[config.palette]:palettes.ember,config.palette==='gradient');
+    sceneCache.clear();displayMode=displayPalette=null;
     const user=typeof config.text==='string'?config.text
       .replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069\ud800-\udfff\ufffe\uffff]/gu,'').trim():'';
     custom=config.chars==='custom'&&user.length>0;
@@ -266,13 +266,13 @@ function createPortrait(canvas, config, onGrid, offline = false) {
     font=(arabic&&config.font!=='custom')?families.arabic:
       has(families,config.font)?families[config.font]:mono;
     fontSize=ch*1.10*read('size',1,.7,1.4);
-    bake(activeColors());
+    paintScene(config.sequence?Math.min(2,Math.floor(3*atTime(elapsed)/duration())):0);
     indexGlyphs();redraw();
   }
   function activeColors(){
-    const mode=config.effect;
+    const mode=displayMode;
     // Theme presets tint the default palette. A chosen swatch takes priority.
-    if(config.palette&&config.palette!=='ember')return colors;
+    if(displayPalette&&displayPalette!=='ember')return colors;
     if(mode==='matrix'||mode==='terminal')return greens;
     if(mode==='hologram')return cyan;
     if(mode==='embers')return fire;
@@ -622,6 +622,78 @@ function createPortrait(canvas, config, onGrid, offline = false) {
       ctx.fillText(i%6?'•':'*',x,y);
     }
   }
+  // Camera-space geometry shares the coordinates used to place the glyphs.
+  function drawExtras(t,mode,beat,air){
+    if(!cells.length||(mode!=='wire'&&mode!=='vortex'))return;
+    ctx.save();
+    if(mode==='vortex')spiral(t,beat,air);
+    else contourMesh(t);
+    ctx.restore();
+  }
+  function spiral(t,beat,air){
+    const scale=Math.min(width,height),cy=eyeLine+height*.087;
+    const spin=t.phase(1.28);
+    const scroll=t.cycle(.14);
+    // Offset streams of tapering, luminous letters curl around the portrait.
+    for(let arm=0;arm<4;arm++){
+      const origin=arm*TAU/4+.21*Math.sin(arm*5+spin)*air;
+      const stretch=.96+random(arm,76)*.23;
+      ctx.lineWidth=Math.max(.38,scale*.0011);
+      for(let layer=0;layer<3;layer++){
+        const stream=arm*3+layer;
+        const phase=fract(scroll+random(stream,23));
+        ctx.beginPath();
+        for(let i=0;i<80;i++){
+          const f=fract(i/80+phase),ripple=Math.sin(f*13+spin)*air;
+          const wave=origin+4.4*f+.12*ripple+layer*.065;
+          const radius=scale*stretch*(.234+.40*f*f+.006*beat+.009*ripple);
+          const x=center+radius*Math.cos(wave),y=cy+.88*radius*Math.sin(wave);
+          const pulse=Math.sin(f*Math.PI)**2;
+          if(layer===1){
+            const size=scale*(.009+.011*random(i,26));
+            const u=(i+arm*23)%chars.length,level=34+Math.floor(random(i,arm)*29);
+            ctx.globalAlpha=pulse*(.40+.58*random(i,91));
+            ctx.drawImage(atlas,u*aw,level*ah,aw,ah,x-size*.5,y-size*.75,size,size*1.5);
+          }else if(!i||f<1/80||pulse<.18||i%20<7){
+            ctx.moveTo(x,y);
+          }else ctx.lineTo(x,y);
+        }
+        if(layer!==1){
+          ctx.strokeStyle=atlasColors[layer===0?36:49];
+          ctx.globalAlpha=layer===0?.34:.53;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+  function contourMesh(t){
+    const stepX=Math.max(2,Math.round(cols/34)),stepY=Math.max(2,Math.round(rows/32));
+    const wave=t.phase(1.28);
+    const stroke=Math.max(.35,Math.min(width,height)/625);
+    // Omit empty cells and eyes. Break paths across moving gaps or ripples.
+    for(let pass=0;pass<2;pass++){
+      const cross=pass===1;
+      const limit=cross?cols:rows,count=cross?rows:cols;
+      const pitch=cross?stepX:stepY,spacing=cross?ch:cw;
+      for(let j=0;j<limit;j+=pitch){
+        const depth=.5+.5*Math.sin(j/limit*13-wave);
+        ctx.lineWidth=stroke*(cross?.94:1.04);
+        ctx.strokeStyle=atlasColors[35+Math.round(depth*26)];
+        ctx.globalAlpha=(cross?.36:.47)+depth**6*(cross?.21:.43);
+        ctx.beginPath();
+        let last=null;
+        for(let i=0;i<count;i++){
+          const cell=map[cross?i*cols+j:j*cols+i];
+          if(cell.fade<.13||!(cell.alpha>.06)||cell.eye){last=null;continue}
+          if(last&&Math.abs(cell.px-last.px)+Math.abs(cell.py-last.py)<spacing*3.4){
+            ctx.lineTo(cell.px,cell.py);
+          }else ctx.moveTo(cell.px,cell.py);
+          last=cell;
+        }
+        ctx.stroke();
+      }
+    }
+  }
   function atmosphere(t,mode,air){
     ctx.save();
     if(config.particles!==false){
@@ -678,9 +750,353 @@ function createPortrait(canvas, config, onGrid, offline = false) {
   const greens=ramp(['01230f','087333','11cd50','54ff92','c6ffe9']);
   const cyan=ramp(['002538','036a86','0bb9d6','6be5fa','dcffff']);
   const fire=ramp(['4c140e','b03105','ff7102','ffbd3e','fff2cb']);
+  // Measure the full title once so typing never changes the line breaks or
+  // nudges the text already on screen. Shape each line as a single string.
+  let titleCache;
+  function titleLayout(raw,love){
+    const w=screenW,h=screenH;
+    if(titleCache?.raw===raw&&titleCache.w===w&&titleCache.h===h&&titleCache.love===love)return titleCache;
+    const text=Array.from(raw.replace(/[\x00-\x1f\x7f-\x9f\ud800-\udfff\ufffe\uffff]/gu,''))
+      .slice(0,60).join('').trim();
+    if(!text)return null;
+    const parts=typeof Intl!=='undefined'&&Intl.Segmenter?
+      Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(text),s=>s.segment):Array.from(text);
+    const dir=/[\u0590-\u08ff\ufb1d-\ufefc]/.test(text.match(/\p{L}/u)?.[0]||'')?'rtl':'ltr';
+    const family=/[\u0600-\u08ff\ufb50-\ufefc]/.test(text)?families.arabic:love?families.serif:mono;
+    let size=Math.min(w,h)*.059;
+    const max=w*(love?.74:.79),lines=[];
+    ctx.direction=dir;
+    ctx.font='bold '+size+'px '+family;
+    const width=s=>ctx.measureText(s).width;
+    const count=clamp(Math.ceil(width(text)/max-.1),1,w/h>1.3?2:3);
+    // Balance lines near a space, falling back to whole graphemes for long words.
+    for(let n=count;n>0&&parts.length;n--){
+      let end=Math.ceil(parts.length/n);
+      if(n>1){
+        for(let d=0;d<end*.28;d++){
+          if(parts[end+d]===' '){end+=d;break}
+          if(parts[end-d]===' '){end-=d;break}
+        }
+      }
+      const line=parts.splice(0,end);
+      while(parts[0]===' ')parts.shift();
+      if(line.length)lines.push(line);
+    }
+    size*=Math.min(1,max/Math.max(1,...lines.map(line=>width(line.join('')))));
+    ctx.font='bold '+size+'px '+family;
+    ctx.textBaseline='alphabetic';
+    const rows=lines.map(line=>{
+      const metrics=ctx.measureText(line.join(''));
+      const offset=(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)*.5;
+      return {line,width:Math.min(max,metrics.width),offset:Number.isFinite(offset)?offset:size*.32};
+    });
+    const span=Math.max(...rows.map(row=>row.width));
+    const total=lines.reduce((sum,line)=>sum+line.length,0);
+    return titleCache={raw,w,h,love,dir,family,rows,size,span,total};
+  }
+  // Shared screen-space layer for canvas and SVG. It stays level when the
+  // portrait rotates, and appears only once during a two-scene transition.
+  function drawTitle(out){
+    if(!image||!atlas||typeof config.title!=='string'||!config.title)return;
+    const style=config.titleStyle||'type',love=style==='love',typing=style==='type';
+    const seconds=atTime(elapsed),d=duration();
+    const opacity=typing||style==='fade'?smooth(0,typing?.15:.7,seconds)*
+      (config.loop?smooth(d,d-.45,seconds):1):1;
+    if(!opacity)return;
+    ctx.save();
+    const layout=titleLayout(config.title,love);
+    if(!layout){ctx.restore();return}
+    const {w,h,dir,family,rows,size,span,total}=layout;
+    const hud=config.hud!==false&&(movie(config.effect)||config.sequence&&(movie(config.effect2)||movie(config.effect3)));
+    const boxH=size*(1.85+1.32*(rows.length-1)),half=span*.5+size*(love?1.27:.86);
+    const margin=h*(hud?.172:.071)+boxH*.5;
+    const y=config.titlePosition==='top'?margin:config.titlePosition==='center'?h*.5:h-margin;
+    const x=w*.5,left=x-half,top=y-boxH*.5;
+    const accent=love?'#ff6797':movie(displayMode)?'#5fff95':atlasColors[52];
+    const ink=love?'#fff0f6':'#f6fffe';
+    const rect=(a,b,c,e,color,alpha=1)=>{
+      if(out)out.push('<rect x="'+a+'" y="'+b+'" width="'+c+'" height="'+e+'" fill="'+color+'" opacity="'+alpha+'"/>');
+      else{
+        ctx.fillStyle=color;ctx.globalAlpha=opacity*alpha;
+        ctx.fillRect(a,b,c,e);
+      }
+    };
+    const label=(s,a,b,family,fs,color,direction='ltr',limit=fs)=>{
+      ctx.font='bold '+fs+'px '+family;ctx.direction=direction;
+      if(out){
+        const len=Math.min(limit,ctx.measureText(s).width);
+        out.push('<text x="'+a+'" y="'+b+'" font-family="'+xml(family)+'" font-size="'+fs+
+          '" direction="'+direction+'" fill="'+color+'" textLength="'+len+'" lengthAdjust="spacingAndGlyphs">'+xml(s)+'</text>');
+      }else{
+        ctx.globalAlpha=opacity;ctx.fillStyle=color;ctx.shadowColor=accent;
+        ctx.shadowBlur=ratio*fs*(love?.48:.31);
+        ctx.fillText(s,a,b,limit);
+        ctx.shadowBlur=0;
+      }
+    };
+    if(out)out.push('<g opacity="'+opacity+'" font-weight="bold" text-anchor="middle" xml:space="preserve">');
+    ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    rect(left,top,2*half,boxH,love?'#210912':'#03090c',.84);
+    for(const side of [-1,1]){
+      if(love){
+        const fs=size*(.74+.08*Math.sin(timing().phase(3.2)));
+        label('♥',x+side*(half-size*.65),y+fs*.32,families.sans,fs,accent);
+      }else{
+        const edge=side<0?left:x+half;
+        rect(edge-(side>0?size*.065:0),top,size*.065,boxH,accent,.84);
+        const a=edge-(side>0?size*.36:0);
+        for(const b of [top,top+boxH-size*.065])rect(a,b,size*.36,size*.065,accent);
+      }
+    }
+    let remaining=typing?Math.ceil(total*clamp(seconds/Math.min(.46*d,.38+total*.059))):total;
+    const sign=dir==='rtl'?-1:1;
+    rows.forEach(({line,width,offset},i)=>{
+      const s=line.slice(0,remaining).join('');
+      if(!s)return;
+      const cy=y+(i-(rows.length-1)*.5)*size*1.32;
+      ctx.font='bold '+size+'px '+family;ctx.direction=dir;
+      const len=remaining>=line.length?width:Math.min(width,ctx.measureText(s).width);
+      label(s,x+sign*(len-width)*.5,cy+offset,family,size,ink,dir,width);
+      if(typing&&remaining<line.length){
+        const caret=x+sign*(len-width*.5+size*.12);
+        rect(caret-size*.044,cy-size*.48,size*.088,size*.96,accent);
+      }
+      remaining=Math.max(0,remaining-line.length);
+    });
+    if(out)out.push('</g>');
+    ctx.restore();
+  }
+  // Three equal-length scenes share the same source, timing and letter grid.
+  // Cache only the color atlases that this project needs. A transition reuses
+  // a single extra output surface even for a 4K render.
+  const sceneCache=new Map();
+  let sceneCanvas,displayMode,displayPalette;
+  function paintScene(index){
+    const suffix=index===0?'':String(index+1);
+    const mode=config['effect'+suffix]||config.effect||'classic';
+    const palette=config['palette'+suffix]||config.palette||'ember';
+    if(mode===displayMode&&palette===displayPalette&&atlas)return;
+    const wasPhoto=displayPalette==='photo';
+    displayMode=mode;displayPalette=palette;
+    const key=palette+(palette==='ember'?mode:'');
+    const cached=sceneCache.get(key);
+    if(cached){
+      ({colors,atlas,atlasColors}=cached);
+    }else{
+      colors=ramp(has(palettes,palette)?palettes[palette]:palettes.ember,palette==='gradient');
+      bake(activeColors());
+      if(sceneCache.size>=3)sceneCache.delete(sceneCache.keys().next().value);
+      sceneCache.set(key,{colors,atlas,atlasColors});
+    }
+    if(!wasPhoto&&palette==='photo')indexGlyphs();
+  }
   function draw(){
     if(!image||!atlas||!screenH||!screenW)return;
-    const mode=config.effect||'classic',t=timing(),p=pointer;
+    const progress=config.sequence?Math.min(3,3*atTime(elapsed)/duration()):0;
+    const slot=Math.min(2,Math.floor(progress));
+    const blend=config.transition||'fade';
+    const span=Math.min(.26,1.35/duration());
+    const amount=config.sequence&&(slot<2||config.loop)&&blend!=='cut'?
+      smooth(1-span,1,progress-slot):0;
+    if(amount>0){
+      if(!sceneCanvas||sceneCanvas.width!==canvas.width||sceneCanvas.height!==canvas.height){
+        sceneCanvas=make(canvas.width,canvas.height);
+      }
+      paintScene((slot+1)%3);paintFrame(true);
+      const tmp=sceneCanvas.getContext('2d');
+      tmp.clearRect(0,0,sceneCanvas.width,sceneCanvas.height);
+      tmp.drawImage(canvas,0,0);
+    }
+    paintScene(slot);paintFrame(false);
+    if(amount>0){
+      ctx.save();
+      if(blend==='wipe'){
+        const edge=amount*screenW;
+        ctx.beginPath();ctx.rect(0,0,edge,screenH);ctx.clip();
+        ctx.clearRect(0,0,screenW,screenH);
+        ctx.drawImage(sceneCanvas,0,0,screenW,screenH);
+        ctx.fillStyle=colors[55];ctx.globalAlpha=.7*Math.sin(Math.PI*amount);
+        ctx.fillRect(edge-screenW*.002,0,screenW*.002,screenH);
+      }else{
+        if(config.transparent){
+          ctx.globalCompositeOperation='destination-in';
+          ctx.globalAlpha=1-amount;ctx.fillStyle='#fff';
+          ctx.fillRect(0,0,screenW,screenH);
+          ctx.globalCompositeOperation='lighter';
+        }
+        ctx.globalAlpha=amount;ctx.drawImage(sceneCanvas,0,0,screenW,screenH);
+      }
+      ctx.restore();
+    }
+    drawTitle();
+  }
+  // Compute normalized crop changes using the same basis as layout(). The
+  // editing grid belongs to the UI and is never part of an exported frame.
+  function framing(){
+    if(!image||!W||!H||!width||!height)return null;
+    const cos=Math.cos(angle),sin=Math.sin(angle);
+    const a=read('zoom',1,1,3),iw=width/a,ih=height/a;
+    const ax=sample?(W/H<.8?.61:.56):.5,ay=sample?.424:.5;
+    const bx=W/2,by=sample?H*.479:H/2;
+    const inverse=(x,y)=>[W/2+x*cos+y*sin,H/2+y*cos-x*sin];
+    const local=(x,y)=>inverse((x-.5)*screenW,(y-.5)*screenH);
+    const cornerX=left,cornerY=top,imgW=width,imgH=height;
+    const snap=n=>Math.round(clamp(n,-1,1)*100)/100;
+    function put(u,v,z,fx,fy){
+      const zoom=Math.round(clamp(z,1,3)*100)/100;
+      const [x,y]=local(fx,fy);
+      const px=(x-bx+(ax-u)*iw*zoom)/Math.max(iw*zoom*.5,W*.36);
+      const py=(y-by+(ay-v)*ih*zoom)/Math.max(ih*zoom*.5,H*.36);
+      return {zoom,panX:snap(cos*px-sin*py),panY:snap(sin*px+cos*py)};
+    }
+    return {
+      move(x,y,endX,endY,scale=1){
+        const [p,q]=local(x,y);
+        return put((p-cornerX)/imgW,(q-cornerY)/imgH,a*scale,endX,endY);
+      },
+      face(){
+        if(!marks)return null;
+        const [[lx,ly],[rx,ry],[cx,cy]]=marks;
+        const u=(lx+rx)*.43+cx*.14,v=(ly+ry)*.34+cy*.32;
+        const zoom=Math.min(W*.32/Math.max(1,(rx-lx)*iw),H*.42/Math.max(1,(cy-(ly+ry)/2)*ih));
+        return put(u,v,zoom,.5,.5);
+      }
+    };
+  }
+  // Everything in the sky moves in screen space, independent of source rotation.
+  const romantic=mode=>mode==='hearts'||mode==='petals'||mode==='starlight';
+  function twilight(t,mode){
+    if(config.transparent)return;
+    const night=mode==='starlight',r=Math.max(screenW,screenH)*.69;
+    const g=ctx.createRadialGradient(screenW*.5,screenH*.45,0,screenW*.5,screenH*.45,r);
+    g.addColorStop(0,night?'#201946':'#350d24');
+    g.addColorStop(.63,night?'#100b26':'#1c0814');
+    g.addColorStop(1,'#06050c');
+    ctx.fillStyle=g;ctx.fillRect(0,0,screenW,screenH);
+    const scale=Math.min(screenW,screenH);
+    ctx.save();
+    for(let i=0;i<32;i++){
+      const a=i*4.12+t.phase(.74),radius=scale*(.007+.069*random(i,79)**2);
+      const x=screenW*random(i,232)+Math.sin(a)*scale*.04;
+      const y=screenH*random(i,184)+Math.cos(a)*scale*.045;
+      const halo=ctx.createRadialGradient(x,y,0,x,y,radius);
+      halo.addColorStop(0,night?'#c298fe':'#fb6189');halo.addColorStop(1,'#eb608c00');
+      ctx.globalAlpha=.023+.091*(.5+.5*Math.sin(a));
+      ctx.fillStyle=halo;ctx.fillRect(x-radius,y-radius,radius*2,radius*2);
+    }
+    ctx.restore();
+  }
+  function loveLayer(t,mode,beat,air){
+    const w=screenW,h=screenH,s=Math.min(w,h),cx=w*.5,cy=h*.425;
+    const phase=t.phase(1.05),flow=t.phase(1.98);
+    ctx.save();
+    function sparkle(x,y,r,alpha,ink){
+      ctx.globalAlpha=clamp(alpha);ctx.fillStyle=ink;
+      ctx.beginPath();
+      for(let j=0;j<8;j++){
+        const d=j%2?r*.20:r,a=j*TAU/8;
+        ctx.lineTo(x+d*Math.cos(a),y+d*1.25*Math.sin(a));
+      }
+      ctx.closePath();ctx.fill();
+    }
+    function heart(x,y,r,turn,alpha,ink){
+      ctx.save();ctx.translate(x,y);ctx.rotate(turn);ctx.scale(r,r);
+      ctx.beginPath();ctx.moveTo(0,.92);
+      ctx.bezierCurveTo(-.18,.69,-1,.21,-1,-.31);
+      ctx.bezierCurveTo(-1,-.97,-.28,-1,0,-.55);
+      ctx.bezierCurveTo(.28,-1,1,-.97,1,-.31);
+      ctx.bezierCurveTo(1,.21,.18,.69,0,.92);
+      ctx.fillStyle=ink;ctx.globalAlpha=clamp(alpha);ctx.fill();ctx.restore();
+    }
+    if(mode==='hearts'){
+      // Follow a parametric heart. Two beads trace the outline in opposite directions.
+      const pulse=(.5+.5*Math.sin(t.phase(5.3)))**6;
+      const scale=s*(.451+.016*pulse*air+.02*beat);
+      function point(a,k=1){
+        const y=-13*Math.cos(a)+5*Math.cos(2*a)+2*Math.cos(3*a)+Math.cos(4*a);
+        return [cx+scale*k*Math.sin(a)**3,cy+scale*k*y/16];
+      }
+      ctx.lineWidth=s*.0017;ctx.strokeStyle='#ff659f';
+      ctx.shadowColor='#ff377b';ctx.shadowBlur=s*.013;
+      ctx.beginPath();
+      for(let j=0;j<=180;j++)ctx.lineTo(...point(j*TAU/180));
+      ctx.globalAlpha=.47+.12*pulse;ctx.stroke();
+      for(let i=0;i<62;i++){
+        const a=TAU*(i+.33)/62,light=.5+.5*Math.sin(flow+9*a);
+        const [x,y]=point(a,1+.019*Math.sin(a*7+phase)*air);
+        if(i%3===0)heart(x,y,s*(.006+.008*light),Math.sin(a*5+phase)*.36,.5+.49*light,'#ffb6cd');
+        else sparkle(x,y,s*(.003+.006*light),.47+.5*light,'#fff2e5');
+      }
+      for(const sign of [-1,1]){
+        for(let j=0;j<22;j++){
+          const [x,y]=point(sign*(phase-j*.018));
+          const f=1-j/22;
+          sparkle(x,y,s*(j===0?.025:.007*f),f,'#fff6fa');
+        }
+      }
+      ctx.shadowBlur=0;
+      for(let i=0;i<34;i++){
+        const f=fract(t.cycle(.14+.15*random(i,75))+random(i,47));
+        const x=(i%2?.78:.02)*w+random(i,31)*w*.2+s*.04*Math.sin(i+f*TAU)*air;
+        heart(x,h*(1.07-1.14*f),s*(.004+.019*random(i,14)),.35*Math.cos(flow+i),
+          Math.sin(Math.PI*f)*.76,i%3?'#fe508c':'#ffc4c7');
+      }
+    }else if(mode==='petals'){
+      // Tilt each curved petal in depth, including a lighter folded edge.
+      for(let i=0;i<68;i++){
+        const z=random(i,29),f=fract(t.cycle(.12+.18*z)+random(i,61));
+        const a=TAU*f+i*2.7;
+        const x=(random(i,54)*1.24-.12)*w+s*.105*(Math.sin(a)+.21*Math.sin(a*3+phase))*air;
+        const y=h*(1.15*f-.075),r=s*(.004+.029*z*z);
+        const inner=Math.hypot((x-cx)/(s*.33),(y-cy)/(s*.40));
+        ctx.save();ctx.translate(x,y);ctx.rotate(a+.7*Math.sin(phase+i));
+        ctx.scale(r*(.16+.84*Math.cos(2*a+phase)**2),r);
+        const petal=ctx.createLinearGradient(-1,-.6,.6,1);
+        petal.addColorStop(0,i%3?'#ffe0e4':'#fff0c7');
+        petal.addColorStop(.44,i%3?'#fe638d':'#ffb69e');petal.addColorStop(1,'#870a49');
+        ctx.globalAlpha=clamp((.36+.63*z)*smooth(0,.07,f)*smooth(1,.92,f)*(.19+.81*smooth(.42,1,inner)));
+        ctx.fillStyle=petal;ctx.beginPath();ctx.moveTo(0,1.12);
+        ctx.bezierCurveTo(-1,.52,-1.34,-1.21,-.33,-.94);
+        ctx.bezierCurveTo(.07,-.77,1.18,-1.44,.81,-.32);
+        ctx.bezierCurveTo(.73,.14,.27,.87,0,1.12);ctx.fill();
+        ctx.beginPath();ctx.moveTo(-.8,-.52);
+        ctx.bezierCurveTo(-.6,.25,-.25,.36,0,1.1);ctx.lineTo(-.09,.49);
+        ctx.fillStyle='#ffddda91';ctx.fill();ctx.restore();
+      }
+    }else{
+      for(let i=0;i<146;i++){
+        const x=w*random(i,84),y=h*random(i,27);
+        const shine=(.5+.5*Math.cos(flow+i*9.4))**5;
+        const dim=.15+.85*smooth(.12,.45,Math.hypot(x-cx,y-cy)/s);
+        sparkle(x,y,s*(.002+.014*shine*random(i,14)),(.33+.67*shine)*dim,i%4?'#ffe9be':'#ecdfff');
+      }
+      // Two warm stars pass each other, leaving tapered trails in a tilted orbit.
+      for(let side=0;side<2;side++){
+        const ink=side?'#ffd796':'#edc0ff';
+        let lastX,lastY;
+        for(let j=0;j<=54;j++){
+          const a=phase+Math.PI*side-j*.017;
+          const x=cx+s*.457*Math.cos(a),y=h*.48+s*(.296*Math.sin(a)-.133*Math.cos(a));
+          const fade=1-j/55;
+          if(!j){
+            ctx.shadowColor=ink;ctx.shadowBlur=s*.027;
+            sparkle(x,y,s*.032*(1+beat*.4),1,ink);
+            ctx.shadowBlur=0;
+          }else{
+            ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);
+            ctx.lineWidth=s*.003*fade;ctx.globalAlpha=.76*fade;ctx.strokeStyle=ink;ctx.stroke();
+            if(j%4===0)sparkle(x,y+s*.016*Math.sin(phase+2*j),s*.007*fade,fade,ink);
+          }
+          lastX=x;lastY=y;
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function paintFrame(extra){
+    if(!image||!atlas||!screenH||!screenW)return;
+    const mode=displayMode,t=timing(),p=pointer;
     const beat=read('beat',0,0,1),air=read('motion',1,0,2);
     const cinema=movie(mode);
     const sweep=.5-.384*Math.cos(t.phase(1.69)+.66);
@@ -697,7 +1113,7 @@ function createPortrait(canvas, config, onGrid, offline = false) {
       waves.length=0;
       const age=config.loop?t.cycle(1/duration())*duration()-duration()*.46:elapsed-3.5;
       if(age>=0&&age<2)waves.push({x:center,y:eyeLine+height*.09,t:elapsed-age});
-    }else{
+    }else if(!extra){
       p.sx+=(p.x-p.sx)*.14;p.sy+=(p.y-p.sy)*.14;
       p.p+=((p.active?1:0)-p.p)*.11;
     }
@@ -716,17 +1132,25 @@ function createPortrait(canvas, config, onGrid, offline = false) {
       ctx.fillRect(0,0,screenW,screenH);
     }
     if(cinema)backdrop(t,mode,beat);
+    if(romantic(mode))twilight(t,mode);
     orient(ctx);
     ctx.textAlign='center';ctx.textBaseline='middle';
     atmosphere(t,mode,air);
     const staged=mode==='reveal'||mode==='typewriter';
-    const zoom=1+(staged?0:.205*(1-smooth(0,2.1,intro)))+.0045*Math.sin(t.phase(.61))*air+.053*beat;
-    const offsetX=2.7*Math.sin(t.phase(.56))*air,offsetY=1.9*Math.sin(t.phase(.76))*air;
+    let zoom=1+(staged?0:.205*(1-smooth(0,2.1,intro)))+.0045*Math.sin(t.phase(.61))*air+.053*beat;
+    let offsetX=2.7*Math.sin(t.phase(.56))*air,offsetY=1.9*Math.sin(t.phase(.76))*air;
+    const dolly=TAU*atTime(elapsed)/duration();
+    if(config.cameraMove==='dolly')zoom+=.095*(1-Math.cos(dolly));
+    if(config.cameraMove==='drift'){
+      zoom+=.085;
+      offsetX+=W*.065*Math.sin(dolly);
+      offsetY+=H*.035*Math.sin(2*dolly);
+    }
     camera={zoom,dx:offsetX,dy:offsetY};
     ctx.save();frameTransform(ctx);
     const mx=(p.sx-center-offsetX)/zoom+center,my=(p.sy-eyeLine-offsetY)/zoom+eyeLine;
     const radius=clamp(height*.21,80,224),r2=radius*radius;
-    const photo=config.palette==='photo';
+    const photo=displayPalette==='photo';
     const tones=activeColors();
     if(tones!==atlasColors)bake(tones);
     const scan=.5-.63*Math.cos(t.phase(1.34));
@@ -815,6 +1239,55 @@ function createPortrait(canvas, config, onGrid, offline = false) {
       }
       let split=0,echo=0;
       switch(mode){
+        case 'hearts':{
+          const d=Math.hypot((x-center)/width,(y-eyeLine)/height);
+          const pulse=(.5+.5*Math.sin(t.phase(5.3)-d*8))**5;
+          const k=air*(.016*pulse+.0045*Math.sin(phase+d*3));
+          x+=(x-center)*k;y+=(y-eyeLine)*k;
+          glint+=.39*pulse;
+          break;
+        }
+        case 'petals':{
+          const wave=Math.sin(wind+10*c.v+3*c.u);
+          x+=ch*.42*wave*air;y+=ch*.17*Math.cos(phase-5*c.u)*air;
+          glint+=.34*(.5+.5*wave)**4;
+          break;
+        }
+        case 'starlight':{
+          const spark=(.5+.5*Math.cos(shimmer+c.phase*4))**12;
+          glint+=spark*(.11+.95*c.seed**3);
+          x+=ch*.32*Math.sin(wind+c.v*3)*air;
+          break;
+        }
+        case 'vortex':{
+          // A slow outer twist gives way to a short, tighter central whirl.
+          const dx=x-center,dy=y-eyeLine-height*.087;
+          const radius=Math.sqrt(dx*dx+dy*dy)/Math.min(width,height);
+          const edge=smooth(.14,.46,radius);
+          const windup=(.5-.5*Math.cos(wind))**4;
+          const twist=air*(edge*(.49+.15*Math.sin(shimmer-radius*10))+
+            windup*(1.9*edge+.41*smooth(.036,.26,radius)))*(1+.12*beat);
+          const s=Math.sin(twist),q=Math.cos(twist);
+          const k=1+air*edge*(.06+.20*windup+.085*(c.seed-.5));
+          x=center+k*(dx*q-dy*s);
+          y=eyeLine+height*.087+k*(dx*s+dy*q);
+          const crest=.5+.5*Math.cos(radius*39-phase);
+          glint+=edge*(.12+crest**4*.75)+.10*windup;
+          a*=1-edge*windup*.19;
+          break;
+        }
+        case 'wire':{
+          // Project the same gently moving relief for the type and the mesh.
+          const z=clamp(c.depth,-.2,.92)-.25;
+          const ripple=Math.sin(18*c.u+11*c.v-phase);
+          const stripe=.5+.5*Math.sin(13*c.u+19*c.v-wind);
+          const depth=air*(z+.05*ripple)*(1+.18*beat);
+          x+=depth*width*(.039*Math.sin(wind)+.034*gx);
+          y+=depth*height*(.034*Math.cos(wind)+.012*gy-.041);
+          glint+=.12+.55*stripe**6;
+          a*=c.eye?1:.51+.26*stripe;
+          break;
+        }
         case 'cipher':{
           // The face resolves wherever a column of bright characters passes.
           const head=fract(random(c.sx,13)+t.cycle(.17+.14*random(c.sx,41)));
@@ -974,10 +1447,12 @@ function createPortrait(canvas, config, onGrid, offline = false) {
       }
       c.px=x;c.py=y;c.alpha=alpha;c.glyph=all[idx];c.ink=color;
     }
+    drawExtras(t,mode,beat,air);
     ctx.restore();
     overlays(t,mode,scan,typing);
     ctx.restore();
     if(cinema)screenScan(t,mode,sweep,beat);
+    if(romantic(mode))loveLayer(t,mode,beat,air);
     if(config.glow>0){
       light.clearRect(0,0,bloom.width,bloom.height);
       light.drawImage(canvas,0,0,bloom.width,bloom.height);
@@ -1027,16 +1502,18 @@ function createPortrait(canvas, config, onGrid, offline = false) {
       if(!(alpha>.015))continue;
       const [x,y]=project(base?c.x:c.px,base?c.y:c.py);
       if(x<-dw||y<-dh||x>screenW+dw||y>screenH+dh)continue;
-      const color=base?(config.palette==='photo'?c.color:atlasColors[c.light]):c.ink;
+      const color=base?(displayPalette==='photo'?c.color:atlasColors[c.light]):c.ink;
       const glyph=base?chars[c.index]:c.glyph;
       const sx=x.toFixed(2),sy=y.toFixed(2);
       const rot=angle?' transform="rotate('+Math.round(angle*360/TAU)+' '+sx+' '+sy+')"':'';
       out.push('<text x="'+sx+'" y="'+sy+'"'+rot+' fill="'+xml(color)+'" opacity="'+alpha.toFixed(3)+'">'+xml(glyph)+'</text>');
     }
-    return out.join('')+'</g></svg>';
+    out.push('</g>');
+    drawTitle(out);
+    return out.join('')+'</svg>';
   }
   function modeNeedsGrid(){
-    return config.effect==='reveal'||!cells.some(c=>c.alpha>.1);
+    return displayMode==='reveal'||!cells.some(c=>c.alpha>.1);
   }
   function frame(now){
     raf=requestAnimationFrame(frame);
@@ -1097,7 +1574,7 @@ function createPortrait(canvas, config, onGrid, offline = false) {
       canvas.removeEventListener('pointerleave',leave);
       canvas.removeEventListener('pointercancel',leave);
     }
-    image=null;cells=[];map=[];atlas=null;
+    image=null;cells=[];map=[];atlas=null;sceneCache.clear();sceneCanvas=null;
   }
   if(!offline){
     canvas.addEventListener('pointermove',track);
@@ -1112,7 +1589,7 @@ function createPortrait(canvas, config, onGrid, offline = false) {
     raf=requestAnimationFrame(frame);
   }
   return {
-    setImage,layout,colorize,redraw,play,replay,seek,renderAt:seek,drawOriginal,toSVG,toText,destroy,
+    setImage,layout,colorize,redraw,framing,play,replay,seek,renderAt:seek,drawOriginal,toSVG,toText,destroy,
     get time(){return atTime(elapsed)},get playing(){return moving},
     setMarks(points){marks=points;gx=gy=0;layout();resetTime=5}
   };

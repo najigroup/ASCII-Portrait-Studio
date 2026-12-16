@@ -330,3 +330,101 @@ body.cinematic{--chrome:#111714;--surface:#1d2521;--raised:#29372f;--accent:#50f
 #caption{font:500 .88rem/1.65 var(--mono),Arabic;color:var(--light);background:#0a100c}
 @media(min-width:861px) and (max-width:1220px){#swatches button:before{width:19px;height:19px}}
 @media(max-width:500px){#cinema .row{min-height:28px}#cinema [data-ranges]{margin:3px 0}#cinema .row+.row{margin-top:4px}}
+
+/* The framing grid is independent from the export canvas. */
+#cropSurface{position:absolute;inset:0;cursor:grab;touch-action:none;box-shadow:inset 0 0 0 1px var(--accent);background:linear-gradient(to right,#ffffff4a 1px,transparent 1px) 0 0/33.333% 100%,linear-gradient(#ffffff4a 1px,transparent 1px) 0 0/100% 33.333%;user-select:none}
+#cropSurface:active{cursor:grabbing}
+.frameActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.frameActions button{padding:0 6px;font-size:.84rem;gap:6px}
+#moveFrame[aria-pressed=true],#story[aria-pressed=true],.sfx.active select,#timeline button[aria-pressed=true]{color:var(--light);border-color:color-mix(in srgb,var(--accent) 58%,transparent);background:color-mix(in srgb,var(--accent) 9%,var(--chrome))}
+#story,.sfx select,#timeline select,#timeline button{border:1px solid var(--outline);border-radius:7px;min-height:31px;height:31px;font-size:.825rem;font-weight:500;line-height:1.55}
+#story{padding:0 10px;gap:7px}
+.sfx select{background:transparent;padding:0 26px 0 30px;width:117px}
+.sfx i[data-i=audio]{position:absolute;top:50%;left:9px;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+.sfx.active i[data-i=audio]{color:var(--light)}
+.sfx i[data-i=chevron],#timeline i[data-i=chevron]{right:6px;width:15px}
+.scrollButtons :is(.sfx,#story) i{width:15px}
+#timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(100px,.65fr);gap:7px;padding:0 var(--gap) 9px}
+#timeline button{position:relative;min-width:0;justify-content:flex-start;background:#ffffff05;color:var(--muted);gap:10px;padding:0 9px;overflow:hidden}
+#timeline b{color:inherit;font:500 .737rem var(--mono);letter-spacing:.025em}
+#timeline button.now b{color:var(--light)}
+#timeline button span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#timeline button:after{content:'';position:absolute;bottom:0;left:0;width:var(--played,0%);height:2px;background:var(--accent)}
+#timeline select{padding:0 21px 0 8px}
+#timeline button:hover,#story:hover,.sfx select:hover{background:var(--raised)}
+:lang(fa) :is(.sfx,#timeline) select{direction:rtl}
+:lang(fa) #story{flex-direction:row-reverse}
+@media(max-width:550px){
+  .sectionHead .scrollButtons{gap:5px}
+  .sectionHead .scrollButtons .icon,.sectionHead h2 i{display:none}
+  .sectionHead h2{font-size:.865rem;gap:5px}
+  #story,.sfx select{font-size:.79rem}
+  #story{padding:0 8px;gap:5px}
+  #timeline{grid-template-columns:repeat(3,minmax(0,1fr)) 88px;gap:5px;padding-bottom:6px}
+  #timeline button{gap:5px;padding:0 6px;font-size:.76rem}
+  #timeline button b{font-size:.66rem}
+  #timeline select{font-size:.745rem}
+}
+@media(max-width:410px){
+  #timeline button{justify-content:center}
+  #timeline b{display:none}
+  .sfx select{width:108px;padding-left:26px}
+  .sfx i[data-i=audio]{left:7px}
+}
+@media(max-width:350px){.sectionHead h2 small,#story i{display:none}}
+@media(max-height:560px){
+  .sectionHead{display:flex;padding-bottom:4px}
+  #effects .sectionHead h2{font-size:.84rem}
+  #story,.sfx select,#timeline select,#timeline button{min-height:26px;height:26px}
+  #timeline{padding-bottom:4px}
+}
+@media(max-height:420px) and (orientation:landscape){
+  #strip button{grid-template-rows:auto;flex-basis:80px}
+  #strip canvas,#timeline b{display:none}
+  #strip button[aria-pressed=true]{background:var(--surface)}
+}
+
+
+/* Title and theme shortcuts */
+#projectMenu{max-height:calc(100dvh - var(--head) - 6px);overflow:auto}
+#projectMenu button{white-space:normal;text-align:start}
+#romance{min-height:31px;height:31px;gap:6px;padding:0 10px;color:#ffadc9;background:#ff558411;border:1px solid #fc81a935;font-size:.825rem}
+#romance:hover{background:#ff56872c}
+#romance i,.noteActions i[data-i=heart]{width:16px;color:#ff89ad}
+#romance svg,.noteActions i[data-i=heart] svg{fill:#ff659330}
+:lang(fa) #romance{flex-direction:row-reverse}
+#remix{height:31px;width:32px}
+.noteActions{display:flex;gap:7px;margin:9px 0 12px}
+.noteActions #nextLine{flex:1;font-size:.83rem;padding:0 5px}
+#titleBox .frameActions select{padding-inline:7px 25px;font-size:.82rem}
+#titleInput{color:#fff;font-size:1.04rem;user-select:text}
+#titleBox .frameActions .stack{margin:0;gap:4px}
+.sfx select{width:128px}
+body.romantic{--chrome:#1a121b;--surface:#2a1e2b;--raised:#362334;--accent:#ff80af;--light:#ffafd2;--muted:#c0a9ba;--line:#f6c3ff17;--outline:#ffc6e321}
+.romantic .brand img{filter:hue-rotate(304deg) brightness(1.38)}
+.romantic #stage{background-color:#110910}
+.romantic :is(#transport,.panel){background:#1b121c}
+.romantic .primary:hover{background:#ffc1d6}
+.romantic #romance svg{fill:currentColor}
+.romantic #romance{border-color:var(--accent)}
+.romantic input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--fill),#483346 var(--fill))}
+@media(min-width:861px) and (max-width:980px),(max-width:610px){
+  #romance span,.sectionHead h2 i{display:none}
+  #romance{width:32px;padding:0}
+}
+@media(min-width:861px) and (max-width:930px),(max-width:540px){
+  #previous,#next{display:none}
+}
+@media(max-width:550px){
+  .sectionHead .scrollButtons #remix{display:inline-flex}
+  .sfx select{width:112px;padding-left:26px;padding-right:20px}
+  #titleBox .frameActions select{font-size:.865rem}
+}
+@media(max-width:405px){
+  .sectionHead h2{display:none}
+  .scrollButtons{width:100%;justify-content:space-between}
+  .sfx select{width:124px}
+}
+@media(max-width:345px){.sfx select{width:109px}}
+.cinematic #tabs button[aria-pressed=true],.romantic #tabs button[aria-pressed=true]{color:var(--light)}
+.romantic :is(#loop,#stage button,#formats button,#fps button,#ratios button,#mask)[aria-pressed=true],.romantic #stage #music.active{color:var(--light);border-color:#ff8caf50;background:#34212d}

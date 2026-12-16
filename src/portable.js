@@ -12,13 +12,21 @@ window.GlyphProject = (() => {
   const oneOf = (...values) => v => values.includes(v);
   const flag = x => typeof x === 'boolean';
   const color = x => typeof x === 'string' && /^#[\da-f]{6}$/i.test(x);
+  const mode = oneOf('cipher', 'trace', 'signal', 'wire', 'vortex', 'hearts', 'petals', 'starlight',
+      'classic', 'matrix', 'glitch', 'reveal', 'burst', 'hologram', 'parallax',
+      'dna', 'terminal', 'typewriter', 'wave', 'orbit', 'prism', 'embers', 'scan', 'echo');
+  const palette = oneOf('phosphor', 'ember', 'pearl', 'mint', 'sky', 'iris', 'rose', 'photo', 'gradient');
   const checks = {
-    palette: oneOf('phosphor', 'ember', 'pearl', 'mint', 'sky', 'iris', 'rose', 'photo', 'gradient'),
+    palette, palette2: palette, palette3: palette,
     chars: oneOf('classic', 'binary', 'minimal', 'code', 'latin', 'russian', 'dari', 'pashto', 'custom'),
-    effect: oneOf('cipher', 'trace', 'signal', 'classic', 'matrix', 'glitch', 'reveal', 'burst', 'hologram', 'parallax',
-      'dna', 'terminal', 'typewriter', 'wave', 'orbit', 'prism', 'embers', 'scan', 'echo'),
+    effect: mode, effect2: mode, effect3: mode,
+    sequence: flag, transition: oneOf('fade','wipe','cut'),
+    cameraMove: oneOf('still','drift','dolly'),
+    score: oneOf('off','terminal','radar','synth','musicbox'), scoreLevel: range(0,1),
     hud: flag, crt: flag, density: range(0, 1),
     caption: x => typeof x === 'string' && Array.from(x).length <= 40 && !/[\u0000-\u001f]/.test(x),
+    title: x => typeof x === 'string' && Array.from(x).length <= 60 && !/[\p{Cc}\p{Cs}\u2028\u2029]/u.test(x),
+    titleStyle: oneOf('type', 'fade', 'fixed', 'love'), titlePosition: oneOf('top', 'center', 'bottom'),
     font: oneOf('mono', 'sans', 'serif', 'arabic', 'custom'),
     text: x => typeof x === 'string' && Array.from(x).length <= 64 && !/[\u0000-\u001f]/.test(x),
     colorA: color, colorB: color, detail: range(50, 175), contrast: range(.5, 2),
@@ -47,6 +55,42 @@ window.GlyphProject = (() => {
     clean.beat = 0;
     return clean;
   }
+
+  // Keep presets independent of project assets, user text and export settings.
+  // Only add fields here when they are safe to share with another portrait.
+  const presetKeys = [
+    'effect', 'effect2', 'effect3', 'palette', 'palette2', 'palette3', 'sequence', 'transition',
+    'colorA', 'colorB', 'size', 'detail', 'brightness', 'contrast', 'sharpness', 'glow',
+    'motion', 'speed', 'particles', 'gaze', 'hud', 'crt', 'density', 'cameraMove',
+    'score', 'scoreLevel', 'titleStyle', 'titlePosition'
+  ];
+  const presetFormat = 'glyph-preset', presetVersion = 1;
+  function presetSettings(config) {
+    if (!config || typeof config !== 'object' || Array.isArray(config)) invalid();
+    const clean = {};
+    for (const key of presetKeys) {
+      if (!Object.hasOwn(config, key)) continue;
+      const value = config[key];
+      if (!checks[key](value)) invalid();
+      clean[key] = value;
+    }
+    if (!Object.keys(clean).length) invalid();
+    return clean;
+  }
+  function savePreset(config) {
+    const preset = {format: presetFormat, version: presetVersion, config: presetSettings(config)};
+    return new Blob([JSON.stringify(preset)], {type: 'application/json'});
+  }
+  async function readPreset(file) {
+    if (!(file instanceof Blob) || file.size > 16384) invalid();
+    let preset;
+    try { preset = JSON.parse(await file.text()); } catch { invalid(); }
+    record(preset, ['format', 'version', 'config']);
+    if (preset.format !== presetFormat || preset.version !== presetVersion) invalid();
+    record(preset.config, presetKeys);
+    return presetSettings(preset.config);
+  }
+
   function points(value) {
     if (value === null) return null;
     if (!Array.isArray(value) || value.length !== 3 ||
@@ -263,5 +307,5 @@ window.GlyphProject = (() => {
     ], {type: 'text/html;charset=utf-8'});
   }
 
-  return {save, open, viewer};
+  return {save, open, viewer, savePreset, readPreset};
 })();

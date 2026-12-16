@@ -25,6 +25,10 @@
   };
   function icon(el,key){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'}
   Object.assign(icons,{
+    heart:'<path d="M12 21 3.8 12.5C-2 5.8 6.9-.5 12 6.3 17.1-.5 26 5.8 20.2 12.5Z"/>',
+    shuffle:'<path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3"/>',
+    film:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5m-5 6h5M17 9h5m-5 6h5M7 12h10"/>',
+    audio:'<path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/>',
     folder:'<path d="M3 19V5h7l2 3h9v11z"/>',save:'<path d="M4 3h13l4 4v14H4zM8 3v6h8V3M8 21v-7h9v7"/>',
     redo:'<path d="m16 4 5 5-5 5M21 9H10a6 6 0 1 0 0 12h2"/>',
     split:'<path d="M12 2v20M8 6H3v12h5m8-12h5v12h-5"/>',
@@ -65,6 +69,28 @@
   let language=0;
   try{language=localStorage.getItem('glyph-language')==='en'?1:0}catch{}
   Object.assign(strings,{
+    hearts:['قلب نورانی','Heart Glow'],petals:['گلبرگ رز','Rose Petals'],starlight:['نور ستاره‌ها','Starlight'],
+    musicbox:['جعبهٔ موسیقی','Music box'],romance:['عاشقانه','Romance'],remix:['ترکیب تصادفی','Shuffle effects'],
+    title:['متن روی تصویر','On-screen text'],style:['سبک نوشته','Text style'],position:['جای نوشته','Position'],
+    type:['تایپ تدریجی','Typing'],fixed:['ثابت','Fixed'],love:['عاشقانه','Romantic'],top:['بالا','Top'],bottom:['پایین','Bottom'],center:['وسط','Center'],
+    nextLine:['جملهٔ عاشقانهٔ بعدی','Next love note'],clearTitle:['پاک کردن متن','Clear text'],
+    titleHint:['پیامت را بنویس یا یک جملهٔ آماده انتخاب کن.','Write your own message or choose a love note.'],
+    love1:['تو دلیل لبخند منی','You are the reason I smile'],
+    love2:['خانه برایم همان‌جاست که تو باشی','Home is wherever you are'],
+    love3:['در میان این همه ستاره، چشمم به توست','All these stars, and I only see you'],
+    love4:['هنوز هم دیدنت دلم را می‌لرزاند','You still give me butterflies'],
+    love5:['کاش همین لحظه تا همیشه بماند','I wish this moment could last forever'],
+    love6:['با تو، حتی سکوت هم زیباست','Even silence is beautiful with you'],
+    openPreset:['باز کردن سبک','Load preset'],savePreset:['ذخیرهٔ سبک بدون عکس و متن','Save preset without media or text'],
+    presetError:['این فایل سبک معتبر نیست.','This file is not a valid preset.'],presetDone:['سبک روی تصویر اعمال شد.','Preset applied.'],
+    story:['سه صحنه','3 scenes'],scene:['صحنه','Scene'],transition:['تغییر صحنه','Transition'],
+    sceneHint:['یک صحنه را انتخاب کن، بعد افکت و رنگش را تغییر بده.','Select a scene to edit its effect and color.'],
+    fade:['محو تدریجی','Fade'],wipe:['عبور خطی','Wipe'],cut:['برش مستقیم','Cut'],
+    reframe:['تنظیم قاب','Reframe'],fitFace:['قاب چهره','Fit face'],
+    gridHint:['عکس را بکش. با دو انگشت یا چرخ ماوس زوم کن. برای برگشت به قاب اول دوبار کلیک کن.','Drag to move. Pinch or scroll to zoom. Double-click to reset.'],
+    cameraMove:['حرکت دوربین','Camera motion'],still:['ثابت','Still'],drift:['حرکت آرام','Drift'],dolly:['نزدیک و دور','Dolly'],
+    score:['صدای فیلم','Sound FX'],off:['خاموش','Off'],radar:['رادار','Radar'],synth:['الکترونیک','Synth'],
+    scoreLevel:['بلندی صدای فیلم','FX volume'],vortex:['گردباد حروف','Vortex'],wire:['توری سه‌بعدی','Wireframe'],
     upload:['انتخاب فایل','Import'],project:['پروژه','Project'],save:['ذخیرهٔ پروژه','Save project'],open:['باز کردن پروژه','Open project'],
     redo:['انجام دوباره','Redo'],projectPrivacy:['فایل پروژه شامل رسانه‌ها و فونت انتخابی است. آن را در جای خصوصی نگه دار.','Project files include your media and any imported font. Store them privately.'],
     compare:['مقایسه','Compare'],camera:['کمره','Webcam'],stopCam:['گرفتن عکس و بستن','Freeze & stop'],music:['موسیقی','Music'],aspect:['نسبت تصویر','Aspect ratio'],
@@ -110,9 +136,9 @@
     hologram:['هولوگرام','Hologram'],parallax:['عمق سه‌بعدی','3D Parallax'],dna:['مارپیچ DNA','DNA Helix'],terminal:['ترمینال','Terminal'],typewriter:['ماشین تحریر','Typewriter'],
     wave:['موج','Wave'],orbit:['مدار','Orbit'],prism:['منشور','Prism'],embers:['جرقه‌ها','Embers'],scan:['اسکن','Scan Lines'],echo:['پژواک','Echo']
   });
-  const effects={cipher:'phosphor',trace:'phosphor',signal:'phosphor',classic:'ember',matrix:'mint',glitch:'rose',reveal:'pearl',burst:'ember',hologram:'sky',parallax:'iris',dna:'mint',
+  const effects={cipher:'phosphor',trace:'phosphor',signal:'phosphor',wire:'sky',vortex:'phosphor',hearts:'rose',petals:'rose',starlight:'iris',classic:'ember',matrix:'mint',glitch:'rose',reveal:'pearl',burst:'ember',hologram:'sky',parallax:'iris',dna:'mint',
     terminal:'mint',typewriter:'pearl',wave:'sky',orbit:'rose',prism:'iris',embers:'ember',scan:'sky',echo:'rose'};
-  const ranges={density:[0,1,.01],detail:[50,175,1],brightness:[.5,1.5,.01],contrast:[.5,2,.01],sharpness:[0,2,.01],glow:[0,1,.01],motion:[0,2,.01],speed:[.25,2,.05],duration:[5,60,1],size:[.7,1.4,.01],zoom:[1,3,.01],panX:[-1,1,.01],panY:[-1,1,.01]};
+  const ranges={scoreLevel:[0,1,.01],density:[0,1,.01],detail:[50,175,1],brightness:[.5,1.5,.01],contrast:[.5,2,.01],sharpness:[0,2,.01],glow:[0,1,.01],motion:[0,2,.01],speed:[.25,2,.05],duration:[5,60,1],size:[.7,1.4,.01],zoom:[1,3,.01],panX:[-1,1,.01],panY:[-1,1,.01]};
   const swatches={phosphor:'#3dff65',ember:'#ff762d',pearl:'#f1f0eb',mint:'#31dc97',sky:'#49caff',iris:'#b487ff',rose:'#ff679a',photo:'conic-gradient(#ffca62,#e85a6b,#9654fe,#498aff,#25d8aa,#ffca62)',gradient:'linear-gradient(140deg,#ffe27c,#f6623e,#922ad2)'};
   const alphabet={classic:'.,:;!-~=+ivx?toafnuJXpZCkhw8O0%#@M',binary:'01001000 01101001',minimal:'.:-=+*#%@',code:'.:<>/[]{}()!$&%#@',latin:'Abcdefghijklmnopqrstuvwxyz',russian:'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШ',dari:'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی',pashto:'ا ب پ ت ټ ث ج چ ح خ څ ځ د ډ ذ ر ړ ز ژ ږ ښ ګ ڼ ې',custom:''};
   const t=k=>strings[k]?.[language]??k;
@@ -143,6 +169,12 @@
       opt.dataset.t=value;$(id).append(opt);
     });
   }
+  options('titleStyle',['type','love','fade','fixed']);
+  options('titlePosition',['top','center','bottom']);
+  options('motionPath',['still','drift','dolly']);
+  options('blend',['fade','wipe','cut']);
+  for(const id of ['score','quickScore'])options(id,['off','terminal','radar','synth','musicbox']);
+  $('quickScore').options[0].dataset.t='score';
   options('chars',Object.keys(alphabet));
   options('font',['mono','sans','serif','arabic','custom']);
   for(const node of all('[data-ranges]')){
@@ -180,7 +212,11 @@
     all('[data-key]').forEach(b=>pressed(b,String(config[b.dataset.key])===b.dataset.value));
     const cinema=effects[config.effect]==='phosphor';
     document.body.classList.toggle('cinematic',cinema);
-    $('cinema').hidden=!cinema;
+    $('cinema').hidden=!['cipher','trace','signal'].includes(config.effect);
+    document.body.classList.toggle('romantic',['hearts','petals','starlight'].includes(config.effect));
+    $('clearTitle').disabled=!config.title;
+    $('volume').hidden=config.score==='off';
+    $('quickScore').parentElement.classList.toggle('active',config.score!=='off');
     $('captionRow').hidden=!config.hud;
     $('modeName').textContent=config.effect.toUpperCase();
     $('gradient').hidden=config.palette!=='gradient';

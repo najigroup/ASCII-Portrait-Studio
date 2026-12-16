@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0
+
+- Choose from 24 effects, including Wireframe, Vortex, Heart Glow, Rose Petals and Starlight.
+- Arrange three scenes with an effect and palette for each. Choose Fade, Wipe or Cut between scenes, or try Shuffle effects.
+- Select Romance to build a three-scene clip. It keeps your title or adds a love note and leaves audio settings unchanged.
+- Add an on-screen title of up to 60 characters, choose its style and position or edit one of six love notes. SVG now includes the title. TXT keeps the portrait letters only.
+- Drag, pinch or scroll to reframe the preview. Fit the frame to marked eyes and chin, then choose Still, Drift or Dolly for camera motion.
+- Add optional Terminal, Radar, Synth or Music box sounds to the preview and supported MP4 and WebM exports. Sound FX starts off and has its own volume control in Media.
+- Keep frame-by-frame MP4 rendering with Opus on supported browsers without an AAC encoder.
+- Save and load styles as `.preset.json` files without sharing media or text.
+
 ## 2.1.0
 
 - Start in a neon green editor with Cipher Rain, Face Scan and Ghost Signal. Classic retains the original amber look.
