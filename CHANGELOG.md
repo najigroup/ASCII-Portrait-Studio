@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0
+
+- Start from eight templates. Love story shows two portraits separately, then brings them together in a heart.
+- Import or drop 2 to 12 photos to make a slideshow. Reorder photos, add a title, choose a transition and set 5 to 60 seconds for the whole clip. Keep the current sound, mute it, use Music box or select a local track.
+- Reopen photo stories as editable projects. Silent HTML viewers include a copy of every photo in the story.
+- Set the title font, size and color independently of the portrait letters. Try Rise and Pulse for animated text.
+- Try Digital globe, Iris scan and Fingerprint in the Green network template. These decorative animations bring the effect count to 27.
+- Opt in to one local recovery draft per editor path and browser profile. Autosave starts off each session and excludes live webcam feeds.
+- Open **index.html** directly or use the optional unsigned **Glyph-Setup-x64.exe** to add shortcuts for your Windows account.
+
 ## 2.2.0
 
 - Choose from 24 effects, including Wireframe, Vortex, Heart Glow, Rose Petals and Starlight.

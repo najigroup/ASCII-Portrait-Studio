@@ -28,7 +28,7 @@ window.createExportPanel = editor => {
     if(clip)info.push(fps+' fps',c.duration+' s');
     $('outputInfo').textContent=info.join('  ·  ');
     $('formatHint').textContent=!available?t('formatError'):video?
-      t(sound?'soundOn':'silent')+' · '+t('codecHint'):t(f+'Hint');
+      t(sound?'soundOn':'silent')+' · '+t('codecHint'):t(f==='html'&&state().source?.photos?'storyWarning':f+'Hint');
   }
   function open(){
     if(!M.source||session)return;
@@ -65,7 +65,8 @@ window.createExportPanel = editor => {
         if(animated&&['video','camera'].includes(M.kind))prep=await M.prepareExport();
         if(active.cancelled)return;
         offline=createPortrait(canvas,c,null,true);
-        offline.setImage(prep?.source||source,marks,sample);
+        const frameSource=source.photos?createAlbum(source.photos,c):prep?.source||source;
+        offline.setImage(frameSource,marks,sample);
         if(animated){
           const renderAt=async seconds=>{
             if(prep)await prep.seek(seconds);
@@ -85,7 +86,7 @@ window.createExportPanel = editor => {
           else if(f==='svg')blob=new Blob([offline.toSVG()],{type:'image/svg+xml;charset=utf-8'});
         }
       }
-      if(!active.cancelled&&blob?.size)download(blob,'Glyph-'+(c.sequence?'sequence':c.effect)+'.'+f);
+      if(!active.cancelled&&blob?.size)download(blob,'Glyph-'+(source.photos?c.albumMode:c.sequence?'sequence':c.effect)+'.'+f);
       else if(!active.cancelled)error='failed';
     }catch(e){
       error=e.code==='AUDIO'?'soundError':animated?'formatError':'failed';

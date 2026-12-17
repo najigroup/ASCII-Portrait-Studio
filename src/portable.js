@@ -1,9 +1,10 @@
-// A project can contain private source media. An exported viewer contains a
-// re-encoded still frame and a small, independent copy of the renderer.
+// A project can contain private source media. A viewer contains re-encoded
+// photos (one frame for a video) and an independent copy of the renderer.
 window.GlyphProject = (() => {
   'use strict';
   const format = 'glyph-studio', version = 2;
   const roles = ['file', 'track', 'font'];
+  const maxPhotos = 12;
   const chunkSize = 3 * 256 * 1024;
   const boundary = ',"chunks":[';
   const fail = code => { throw Object.assign(new Error(code), {code}); };
@@ -12,7 +13,8 @@ window.GlyphProject = (() => {
   const oneOf = (...values) => v => values.includes(v);
   const flag = x => typeof x === 'boolean';
   const color = x => typeof x === 'string' && /^#[\da-f]{6}$/i.test(x);
-  const mode = oneOf('cipher', 'trace', 'signal', 'wire', 'vortex', 'hearts', 'petals', 'starlight',
+  const mode = oneOf('cipher', 'trace', 'signal', 'globe', 'irisScan', 'printScan',
+      'wire', 'vortex', 'hearts', 'petals', 'starlight',
       'classic', 'matrix', 'glitch', 'reveal', 'burst', 'hologram', 'parallax',
       'dna', 'terminal', 'typewriter', 'wave', 'orbit', 'prism', 'embers', 'scan', 'echo');
   const palette = oneOf('phosphor', 'ember', 'pearl', 'mint', 'sky', 'iris', 'rose', 'photo', 'gradient');
@@ -20,13 +22,16 @@ window.GlyphProject = (() => {
     palette, palette2: palette, palette3: palette,
     chars: oneOf('classic', 'binary', 'minimal', 'code', 'latin', 'russian', 'dari', 'pashto', 'custom'),
     effect: mode, effect2: mode, effect3: mode,
-    sequence: flag, transition: oneOf('fade','wipe','cut'),
+    sequence: flag, transition: oneOf('fade','wipe','cut'), albumMode: oneOf('couple','slides'),
     cameraMove: oneOf('still','drift','dolly'),
     score: oneOf('off','terminal','radar','synth','musicbox'), scoreLevel: range(0,1),
     hud: flag, crt: flag, density: range(0, 1),
     caption: x => typeof x === 'string' && Array.from(x).length <= 40 && !/[\u0000-\u001f]/.test(x),
     title: x => typeof x === 'string' && Array.from(x).length <= 60 && !/[\p{Cc}\p{Cs}\u2028\u2029]/u.test(x),
-    titleStyle: oneOf('type', 'fade', 'fixed', 'love'), titlePosition: oneOf('top', 'center', 'bottom'),
+    titleStyle: oneOf('type', 'fade', 'fixed', 'love', 'rise', 'pulse'),
+    titlePosition: oneOf('top', 'center', 'bottom'),
+    titleFont: oneOf('auto', 'mono', 'sans', 'serif', 'arabic', 'custom'),
+    titleColor: color, titleSize: range(.6, 1.8),
     font: oneOf('mono', 'sans', 'serif', 'arabic', 'custom'),
     text: x => typeof x === 'string' && Array.from(x).length <= 64 && !/[\u0000-\u001f]/.test(x),
     colorA: color, colorB: color, detail: range(50, 175), contrast: range(.5, 2),
@@ -62,7 +67,8 @@ window.GlyphProject = (() => {
     'effect', 'effect2', 'effect3', 'palette', 'palette2', 'palette3', 'sequence', 'transition',
     'colorA', 'colorB', 'size', 'detail', 'brightness', 'contrast', 'sharpness', 'glow',
     'motion', 'speed', 'particles', 'gaze', 'hud', 'crt', 'density', 'cameraMove',
-    'score', 'scoreLevel', 'titleStyle', 'titlePosition'
+    'score', 'scoreLevel', 'titleStyle', 'titlePosition', 'titleFont', 'titleColor',
+    'titleSize', 'albumMode'
   ];
   const presetFormat = 'glyph-preset', presetVersion = 1;
   function presetSettings(config) {
@@ -97,6 +103,23 @@ window.GlyphProject = (() => {
         !value.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(range(0, 1))) ||
         value[1][0] <= value[0][0] || value[2][1] <= Math.max(value[0][1], value[1][1])) invalid();
     return value.map(pair => [...pair]);
+  }
+
+  const needsFont = config => config.font === 'custom' || config.titleFont === 'custom';
+
+  function checkAlbum({config, sample, cut}, extras, albumMarks) {
+    if (!Array.isArray(extras) || extras.length >= maxPhotos) invalid();
+    if (extras.length && (sample || cut || (config.albumMode === 'couple' && extras.length !== 1))) invalid();
+    if (albumMarks == null) return null;
+    if (!Array.isArray(albumMarks) || albumMarks.length !== extras.length + 1 || !extras.length) invalid();
+    return Array.from(albumMarks, points);
+  }
+
+  async function assetType(blob, index, album) {
+    const role = roles[index] || 'file';
+    const [type, ext] = await identify(blob, role);
+    if (album && role === 'file' && !type.startsWith('image/')) fail('PROJECT_MEDIA');
+    return [type, ext];
   }
 
   // Never treat a filename or MIME string supplied by project JSON as a URL.
@@ -153,19 +176,27 @@ window.GlyphProject = (() => {
 
   // Store JSON as a short header and a flat array of bounded base64 strings.
   // Slice these separately so long videos never require one huge JS string.
-  async function save({config, marks = null, sample = false, file, track, font, snapshot, cut = false}) {
+  async function save({config, marks = null, sample = false, file, track, font, snapshot, cut = false,
+                       extras = [], albumMarks = null}) {
     const head = {format, version, config: settings(config), marks: points(marks),
       sample: !!sample, cut: !!cut, assets: {}};
+    const positions = checkAlbum(head, extras, albumMarks);
+    if (extras.length) {
+      if (!file?.size || Array.from(extras).some(photo => !photo?.size)) fail('PROJECT_MEDIA');
+      head.extras = extras.map(photo => photo.size);
+      if (positions) head.albumMarks = positions;
+    }
     if (!sample && !file && snapshot) file = await png(snapshot);
     if (!sample && !file) fail('PROJECT_SNAPSHOT');
-    if (head.config.font === 'custom' && !font) fail('PROJECT_FONT');
-    const inputs = {file: sample ? null : file, track, font};
+    if (needsFont(head.config) && !font) fail('PROJECT_FONT');
+    // Keep the original three assets in their existing order, then append
+    // photos 2 through 12 in playback order. No user filenames are recorded.
+    const inputs = [sample ? null : file, track, font, ...extras];
     const chunks = [];
-    for (const role of roles) {
-      const source = inputs[role];
-      head.assets[role] = source?.size || 0;
+    for (const [index, source] of inputs.entries()) {
+      if (index < roles.length) head.assets[roles[index]] = source?.size || 0;
       if (!source) continue;
-      await identify(source, role);
+      await assetType(source, index, extras.length > 0);
       for (let i = 0; i < source.size; i += chunkSize) {
         const data = await base64(source.slice(i, i + chunkSize));
         chunks.push(new Blob([chunks.length ? ',"' : '"', data, '"']));
@@ -181,29 +212,31 @@ window.GlyphProject = (() => {
     if (pos < 0) invalid();
     let head;
     try { head = JSON.parse(header.slice(0, pos) + '}'); } catch { invalid(); }
-    record(head, ['format', 'version', 'config', 'marks', 'sample', 'cut', 'assets']);
+    record(head, ['format', 'version', 'config', 'marks', 'sample', 'cut', 'assets', 'extras', 'albumMarks']);
     if (head.format !== format || !flag(head.sample) || !flag(head.cut)) invalid();
     if (head.version !== version) fail('PROJECT_VERSION');
     record(head.assets, roles);
-    const {assets, sample, cut} = head;
-    const result = {config: settings(head.config, defaults), marks: points(head.marks), sample, cut};
+    const {assets, sample, cut, extras = []} = head;
+    const result = {config: settings(head.config, defaults), marks: points(head.marks), sample, cut, extras: []};
+    result.albumMarks = checkAlbum(result, extras, head.albumMarks);
+    const sizes = [...roles.map(role => assets[role]), ...extras];
     let offset = new Blob([header.slice(0, pos + boundary.length)]).size;
     let length = offset + 2, count = 0;
-    for (const role of roles) {
-      const size = assets[role];
-      if (!Number.isSafeInteger(size) || size < 0 || size > project.size) fail('PROJECT_SIZE');
+    for (const [index, size] of sizes.entries()) {
+      if (!Number.isSafeInteger(size) || size < 0 || size > project.size ||
+          (index >= roles.length && size === 0)) fail('PROJECT_SIZE');
       count += Math.ceil(size / chunkSize);
       length += Math.ceil(size / 3) * 4;
     }
     length += Math.max(0, count * 3 - 1);
     if (length !== project.size || sample !== (assets.file === 0) ||
         await project.slice(-2).text() !== ']}') invalid();
-    if (result.config.font === 'custom' && !assets.font) fail('PROJECT_FONT');
+    if (needsFont(result.config) && !assets.font) fail('PROJECT_FONT');
 
     let first = true;
-    for (const role of roles) {
+    for (const [index, bytesLeft] of sizes.entries()) {
       const parts = [];
-      for (let left = assets[role]; left > 0; left -= chunkSize) {
+      for (let left = bytesLeft; left > 0; left -= chunkSize) {
         const size = Math.min(chunkSize, left);
         const start = first ? '"' : ',"';
         first = false;
@@ -218,19 +251,23 @@ window.GlyphProject = (() => {
         parts.push(new Blob([bytes]));
         offset = end;
       }
-      result[role] = null;
+      const role = roles[index];
+      if (role) result[role] = null;
       if (!parts.length) continue;
-      const [type, ext] = await identify(new Blob(parts), role);
-      result[role] = new File(parts, role + '.' + ext, {type});
+      const [type, ext] = await assetType(new Blob(parts), index, extras.length > 0);
+      const label = role || 'photo' + (result.extras.length + 2);
+      const file = new File(parts, label + '.' + ext, {type});
+      if (role) result[role] = file;
+      else result.extras.push(file);
     }
     return result;
   }
 
-  function still(source) {
+  function still(source, limit) {
     const w = source.videoWidth || source.naturalWidth || source.width;
     const h = source.videoHeight || source.naturalHeight || source.height;
     if (!w || !h) fail('PROJECT_SNAPSHOT');
-    const scale = Math.min(1, 2200 / Math.max(w, h));
+    const scale = Math.min(1, limit / Math.max(w, h));
     const copy = document.createElement('canvas');
     copy.width = Math.max(1, Math.round(w * scale));
     copy.height = Math.max(1, Math.round(h * scale));
@@ -244,18 +281,23 @@ window.GlyphProject = (() => {
     }
     const url = copy.toDataURL(transparent ? 'image/png' : 'image/jpeg', .94);
     copy.width = copy.height = 0;
-    if (!/^data:image\/(?:jpeg|png);base64,/.test(url)) fail('PROJECT_SNAPSHOT');
+    if (!/^data:image\/(?:jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(url)) fail('PROJECT_SNAPSHOT');
     return url;
   }
 
-  async function boot({config, marks, sample, url}) {
-    const image = new Image();
-    image.src = url;
+  async function boot({config, marks, sample, albumMarks}, urls) {
+    const images = urls.map((url, index) => {
+      const image = new Image();
+      image.src = url;
+      if (albumMarks) image.glyphMarks = albumMarks[index];
+      return image;
+    });
     const faces = Array.from(document.fonts || []);
     await Promise.allSettled(faces.map(face => face.load()));
-    await image.decode();
+    await Promise.all(images.map(image => image.decode()));
+    const source = images.length > 1 ? createAlbum(images, config) : images[0];
     const engine = createPortrait(document.querySelector('canvas'), config);
-    engine.setImage(image, marks, sample);
+    engine.setImage(source, marks, sample);
     document.addEventListener('keydown', async event => {
       if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.code === 'Space') {
@@ -274,15 +316,20 @@ window.GlyphProject = (() => {
 
   async function viewer(source, config, marks, sample, font) {
     const options = settings(config);
+    const photos = Array.isArray(source.photos) ? source.photos : [source];
+    if (!photos.length || photos.length > maxPhotos) invalid();
+    const album = photos.length > 1;
+    const positions = album ? photos.map(photo => photo.glyphMarks ?? null) : null;
+    const albumMarks = checkAlbum({config: options, sample}, photos.slice(1), positions);
     const payload = JSON.stringify({config: options, marks: points(marks ?? null),
-      sample: !!sample, url: still(source)})
+      sample: !!sample, albumMarks})
       .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     const [x, y] = (options.aspect || '16:9').split(':').map(Number);
     const css = document.querySelector('style')?.textContent || '';
     const faces = (css.match(/@font-face\s*\{[^{}]*\}/gi) || []).filter(rule =>
       /font-family:\s*['"]?Arabic\b/i.test(rule) && /url\(['"]?data:font\//.test(rule) &&
       !/[<>]/.test(rule));
-    if (options.font === 'custom') {
+    if (needsFont(options)) {
       if (!font) fail('PROJECT_FONT');
       const [type] = await identify(font, 'font');
       faces.push('@font-face{font-family:UserGlyph;font-weight:100 900;src:url(data:' +
@@ -292,6 +339,11 @@ window.GlyphProject = (() => {
     const notices = (template?.content?.textContent || template?.textContent || '')
       .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     const engine = createPortrait.toString().replace(/<\/script/gi, '<\\/script');
+    const composer = album ? createAlbum.toString().replace(/<\/script/gi, '<\\/script') : '';
+    // Keep the viewer's decoded frames within a shared pixel budget and
+    // append each encoded frame as a separate part to avoid a giant string.
+    const limit = Math.min(2200, Math.floor(Math.sqrt(18000000 / photos.length)));
+    const urls = photos.map((photo, i) => new Blob([i ? ',"' : '"', still(photo, limit), '"']));
     return new Blob([
       '<!doctype html><html lang="en"><head><meta charset="utf-8">',
       '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -302,8 +354,8 @@ window.GlyphProject = (() => {
       'body{display:grid;place-items:center}canvas{display:block;touch-action:none;width:min(100vw,',
       100 * x / y, 'vh);height:min(100vh,', 100 * y / x, 'vw)}</style></head><body>',
       '<canvas aria-label="Animated ASCII portrait"></canvas><template id="licenses"><pre>',
-      notices, '</pre></template>\n<script>\n', engine, '\n(', boot.toString(), ')(', payload,
-      ');\n<\/script></body></html>'
+      notices, '</pre></template>\n<script>\n', engine, '\n', composer, '\n(', boot.toString(), ')(', payload,
+      ',[', ...urls, ']);\n<\/script></body></html>'
     ], {type: 'text/html;charset=utf-8'});
   }
 

@@ -6,7 +6,9 @@
 
 ## English
 
-On GitHub, choose **Code → Download ZIP**. Extract the archive and double-click **index.html** in the top folder. This file runs offline in a recent desktop browser without installation or a server. Use the globe button to change languages.
+Download **index.html** from [Releases](https://github.com/najigroup/ASCII-Portrait-Studio/releases/latest) and double-click it. If you chose **Code → Download ZIP**, extract the archive first and open **index.html** in the top folder. The editor runs offline in a recent desktop browser. Use the globe button to change languages.
+
+On Windows x64, the optional unsigned **Glyph-Setup-x64.exe** adds shortcuts to the desktop and Start menu for your account. Run setup again to update or uninstall. Saved projects and browser data remain on the device.
 
 ### Make your first portrait
 
@@ -15,11 +17,18 @@ On GitHub, choose **Code → Download ZIP**. Extract the archive and double-clic
 3. Pick an effect, palette and characters. Adjust the crop and detail. Drag the comparison divider to check the original.
 4. Click the playing portrait to create ripples. Pause for a still export. Use the project menu to save your work before closing the tab and reopen it later.
 
+### Make a photo story
+
+1. Open **Templates → Love story** and add two portraits. Hearts surround the first portrait and petals fall over the second. Both appear together in a heart under the stars. For **Slideshow**, import or drop 2 to 12 photos at once.
+2. In **Photo story**, use the arrows to change the order. Enter a title, choose **Fade**, **Wipe** or **Cut** and set the total length to 5 to 60 whole seconds.
+3. **Keep current audio** is selected initially. You can mute playback, pick **Music box** or select a local file with **Choose music**. Click **Create story** to preview.
+4. Return to **Media → Photo story** to edit the album. Manual face alignment and background removal are unavailable on albums. Use **Project → Save project** to keep an editable copy with all photos.
+
 ### Green cinematic effects
 
 Start with **Cipher Rain** for falling code, **Face Scan** for a moving scanner or **Ghost Signal** for a distorted transmission. Select **Adjust → Hacker mode**. Try a code density of 70%, switch off **CRT scanlines** for a cleaner image or edit **Terminal message**. Turning off **Terminal overlay** hides the readout, including the face markers. To center the scanner, adjust the face points in **Media**.
 
-The terminal and progress numbers are decorative. PNG, GIF, MP4, WebM and interactive HTML include the effects. Open old projects in this version. Use version 2.2 or later for newly saved projects.
+Choose **Templates → Green network** for **Digital globe**, **Iris scan** and **Fingerprint**. The scanners, terminal and progress numbers are decorative. PNG, GIF, MP4, WebM and interactive HTML include the effects.
 
 ### Make a three-scene clip
 
@@ -31,11 +40,17 @@ The terminal and progress numbers are decorative. PNG, GIF, MP4, WebM and intera
 
 1. Click **Romance** above the effects to combine **Heart Glow**, **Rose Petals** and **Starlight**. This keeps your title or adds a love note if the field is empty. Your audio settings stay the same.
 2. In **Type → On-screen text**, write a message or click **Next love note** to cycle through six editable suggestions. The field accepts up to 60 UTF-16 units. Many emoji count as two.
-3. Choose **Typing**, **Romantic**, **Fade** or **Fixed** and place the title at the **Top**, **Center** or **Bottom**.
+3. Style the title separately with **Title font**, **Color** and **Text size**. Try **Rise** or **Pulse** alongside **Typing**, **Romantic**, **Fade** and **Fixed**. Position the message at the **Top**, **Center** or **Bottom**.
 
 ### Try and share styles
 
-Use the **Shuffle effects** icon above the 24 effects to try a new combination. Choose **Project → Save preset without media or text** to share a style as a `.preset.json` file. Open another portrait and choose **Project → Load preset**. Your source and words stay in place.
+Try **Birthday**, **Anniversary**, **Cinema**, **Starry night** or **Digital wave** in **Templates**. **Shuffle effects** picks from 27 effects. Use **Project → Save preset without media or text** to share a style as a `.preset.json` file. Apply it with **Project → Load preset**. Your source and words stay in place.
+
+### Save and recover
+
+Save a `.glyph.json` file with **Project → Save project**. Reopen it with **Open project**. Version 2.3 can open previous version 2 projects. Use 2.3 or later for new projects.
+
+Open **Project → Autosave & recovery**. To recover earlier work, select **Restore draft** before enabling **Autosave this session**. Each save replaces the single browser copy, including media. Autosave starts off each session. Opening the webcam turns it off. Reopen the same editor path in the same browser profile. Use **Delete draft** to remove the copy. Browser storage may be unavailable or cleared, so keep a separate project file.
 
 ### Camera and sound
 
@@ -48,9 +63,9 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 - **PNG** saves a still image. **SVG** keeps the positioned letters and on-screen title. Fonts and glow can look different. **TXT** saves only the letters. Open it in a monospaced font with line wrapping off.
 - **GIF** is silent, up to 720 pixels on the longest side and 20 fps. Longer clips may be smaller.
 - **MP4** and **WebM** depend on browser codecs. Keep the tab visible until export finishes. If it fails, try 720p at 24 fps, a shorter clip or the other format.
-- **HTML** animates a single source frame offline, without video playback or music.
+- **HTML** plays the entire photo story silently offline. For video or webcam input, it animates a single frame.
 
-**Privacy.** Processing stays on your device. Projects can contain original files, music and fonts. The HTML viewer includes a recoverable image and may embed your font. Share a rendered PNG or video to keep source files private.
+**Privacy.** Processing stays on your device. Projects can contain original files, music and fonts. Every album photo can be extracted from the HTML viewer, along with any embedded font. Share a rendered PNG or video to keep source files private.
 
 <a id="dari"></a>
 
@@ -58,7 +73,9 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 
 ## دری
 
-در گیت‌هاب از منوی **Code** گزینهٔ **Download ZIP** را انتخاب کن. فایل را از حالت فشرده بیرون بکش و در پوشهٔ اصلی روی **index.html** دو بار کلیک کن. این فایل در مرورگر به‌روز کمپیوتر، بدون انترنت، نصب برنامه یا سرور اجرا می‌شود. با دکمهٔ کرهٔ زمین زبان را عوض کن.
+فایل **index.html** را از [بخش نسخه‌ها](https://github.com/najigroup/ASCII-Portrait-Studio/releases/latest) دانلود کن و روی آن دو بار کلیک کن. اگر از منوی **Code** گزینهٔ **Download ZIP** را انتخاب کردی، اول فایل را از حالت فشرده بیرون بکش و **index.html** را در پوشهٔ اصلی باز کن. برنامه در مرورگر به‌روز کمپیوتر بدون انترنت اجرا می‌شود. با دکمهٔ کرهٔ زمین زبان را عوض کن.
+
+برای ویندوز x64، نصب‌کنندهٔ اختیاری **Glyph-Setup-x64.exe** برای حساب خودت میان‌برهایی روی دسکتاپ و در منوی Start می‌سازد. این فایل امضای دیجیتال ندارد. برای به‌روزرسانی یا حذف برنامه، همین فایل را دوباره اجرا کن. پروژه‌های ذخیره‌شده و داده‌های مرورگر باقی می‌مانند.
 
 ### نخستین پرتره‌ات را بساز
 
@@ -70,11 +87,21 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 
 ۴. هنگام پخش روی چهره کلیک کن تا موج بسازی. برای عکس ثابت، پخش را روی تصویر دلخواهت متوقف کن. برای ادامهٔ کار در آینده، پیش از بستن صفحه کارت را از منوی پروژه ذخیره کن.
 
+### با چند عکس کلیپ بساز
+
+۱. در «قالب‌ها» گزینهٔ «داستان دو نفره» را انتخاب کن و دو عکس اضافه کن. دور عکس اول قلب‌های نورانی می‌بینی و روی عکس دوم گلبرگ‌ها می‌ریزند. در پایان هر دو داخل یک قلب زیر ستاره‌ها ظاهر می‌شوند. برای «نمایش عکس‌ها» از ۲ تا ۱۲ عکس را یک‌جا از «انتخاب فایل» باز کن یا روی برنامه بکش.
+
+۲. در «داستان تصویری» با پیکان‌ها ترتیب عکس‌ها را تغییر بده. پیامت را بنویس و «محو تدریجی»، «عبور خطی» یا «برش مستقیم» را انتخاب کن. مدت کل کلیپ را با یک عدد صحیح از ۵ تا ۶۰ ثانیه تعیین کن.
+
+۳. «حفظ صدای فعلی» از پیش انتخاب شده است. می‌توانی «بی‌صدا» یا «جعبهٔ موسیقی» را انتخاب کنی یا با «انتخاب آهنگ» یک فایل از دستگاهت باز کنی. «ساخت کلیپ» را بزن تا پیش‌نمایش را ببینی.
+
+۴. برای تغییر آلبوم، در «رسانه» روی «داستان تصویری» بزن. تنظیم دستی نقاط چهره و حذف پس‌زمینه برای آلبوم در دسترس نیست. با «ذخیرهٔ پروژه» تمام عکس‌ها برای ویرایش بعدی حفظ می‌شوند.
+
 ### افکت‌های سینمایی سبز
 
 برای ریزش حروف «باران کُد»، برای خط متحرک «اسکن چهره» و برای تصویر لرزان «سیگنال شبح» را انتخاب کن. در «تنظیمات» زیر «حالت هکری» می‌توانی تراکم کُدها، خطوط مانیتور و متن ترمینال را تغییر بدهی. برای تنظیم جای اسکن، نقاط چهره را در بخش «رسانه» اصلاح کن.
 
-نوشته‌ها و درصدهای ترمینال نمایشی‌اند. تصویر PNG، ویدیو، GIF و فایل تعاملی HTML افکت کامل را نشان می‌دهند. پروژه‌های قبلی را می‌توانی باز کنی. برای پروژه‌های تازه از نسخهٔ ۲.۲ یا جدیدتر استفاده کن.
+از «قالب‌ها» گزینهٔ «شبکهٔ سبز» را برای «کرهٔ دیجیتال»، «اسکن عنبیه» و «اسکن اثر انگشت» انتخاب کن. اسکن‌ها، نوشته‌ها و درصدهای ترمینال نمایشی‌اند. تصویر PNG، ویدیو، GIF و فایل تعاملی HTML افکت کامل را نشان می‌دهند.
 
 ### یک کلیپ سه‌صحنه‌ای بساز
 
@@ -90,11 +117,17 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 
 ۲. در بخش «حروف» زیر «متن روی تصویر» پیامت را بنویس یا با «جملهٔ عاشقانهٔ بعدی» یکی از شش جملهٔ آماده را انتخاب و ویرایش کن. گنجایش این بخش ۶۰ واحد UTF-16 است. بسیاری از ایموجی‌ها دو واحد حساب می‌شوند.
 
-۳. برای «سبک نوشته» یکی از حالت‌های «تایپ تدریجی»، «عاشقانه»، «محو تدریجی» یا «ثابت» را انتخاب کن. «جای نوشته» را روی «بالا»، «وسط» یا «پایین» بگذار.
+۳. «فونت نوشته»، «رنگ متن» و «اندازهٔ نوشته» را جدا از حروف پرتره تنظیم کن. در «سبک نوشته» علاوه بر «تایپ تدریجی»، «عاشقانه»، «محو تدریجی» و «ثابت»، «حرکت به بالا» و «تپش» را هم امتحان کن. «جای نوشته» را روی «بالا»، «وسط» یا «پایین» بگذار.
 
 ### سبک دلخواهت را شریک بساز
 
-از بالای ۲۴ افکت روی دکمهٔ «ترکیب تصادفی» کلیک کن تا ترکیب تازه‌ای ببینی. در منوی «پروژه» گزینهٔ «ذخیرهٔ سبک بدون عکس و متن» را بزن. فایل `.preset.json` فقط تنظیمات سبک را نگه می‌دارد. برای استفاده از آن روی پرترهٔ دیگر، از منوی «پروژه» گزینهٔ «باز کردن سبک» را انتخاب کن. عکس و نوشته‌های خودت حفظ می‌شوند.
+در «قالب‌ها»، «تولد»، «سالگرد»، «سینمایی»، «شب پرستاره» یا «موج دیجیتال» را امتحان کن. «ترکیب تصادفی» از میان ۲۷ افکت انتخاب می‌کند. در منوی «پروژه» گزینهٔ «ذخیرهٔ سبک بدون عکس و متن» را بزن. فایل `.preset.json` فقط تنظیمات سبک را نگه می‌دارد. برای استفاده روی پرترهٔ دیگر «باز کردن سبک» را انتخاب کن. عکس و نوشته‌های خودت حفظ می‌شوند.
+
+### ذخیره و بازیابی
+
+در «پروژه» با «ذخیرهٔ پروژه» یک فایل `.glyph.json` بساز و بعد با «باز کردن پروژه» آن را باز کن. نسخهٔ ۲.۳ پروژه‌های قبلی نسخهٔ ۲ را باز می‌کند. برای پروژه‌های تازه از نسخهٔ ۲.۳ یا جدیدتر استفاده کن.
+
+در «پروژه» بخش «ذخیرهٔ خودکار و بازیابی» را باز کن. برای برگشت به کار قبلی، پیش از روشن کردن «ذخیرهٔ خودکار برای این جلسه» روی «بازیابی نسخه» بزن. با هر ذخیره، پروژه همراه با عکس‌ها و صدا جای نسخهٔ قبلی را در مرورگر می‌گیرد. این گزینه در آغاز هر جلسه خاموش است. با روشن کردن کمره هم ذخیرهٔ خودکار خاموش می‌شود. برای بازیابی، فایل برنامه را از همان مسیر و با همان نمایهٔ مرورگر باز کن. «حذف نسخه» این کاپی را پاک می‌کند. چون حافظهٔ مرورگر ممکن است پاک شود یا در دسترس نباشد، فایل پروژه را جداگانه هم ذخیره کن.
 
 ### کمره و صدا
 
@@ -107,9 +140,9 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 - **PNG** یک عکس ثابت می‌سازد. **SVG** جای حروف و متن روی تصویر را حفظ می‌کند، ولی فونت و درخشش شاید فرق کند. **TXT** فقط حروف پرتره را ذخیره می‌کند. آن را با فونت یک‌عرض باز کن و شکستن خودکار سطرها را خاموش کن.
 - **GIF** بی‌صدا است. ضلع درازتر آن حداکثر ۷۲۰ پیکسل و سرعت آن تا ۲۰ فریم در ثانیه است. ویدیوهای طولانی‌تر ممکن است کوچک‌تر شوند.
 - ساختن **MP4** و **WebM** به پشتیبانی مرورگر بستگی دارد. تا ختم کار در همان زبانه بمان. اگر خروجی نگرفتی، کیفیت 720p با ۲۴ فریم در ثانیه، مدت کوتاه‌تر یا فرمت دیگر را امتحان کن.
-- **HTML** از یک تصویر ثابت پرترهٔ متحرک و تعاملی می‌سازد که بدون انترنت باز می‌شود. ویدیوی اصلی و آهنگ پخش نمی‌شوند.
+- **HTML** تمام داستان تصویری را بدون انترنت و بی‌صدا پخش می‌کند. برای ویدیو یا کمره، از یک فریم ثابت پرترهٔ متحرک می‌سازد.
 
-**حریم خصوصی.** همهٔ کارها روی دستگاه خودت انجام می‌شود. پروژه می‌تواند فایل‌های اصلی، آهنگ و فونت را در خود داشته باشد. تصویر ذخیره‌شده در فایل HTML را می‌توان بیرون کشید و شاید فونت هم در آن باشد. برای خصوصی نگه داشتن فایل‌های اصلی، عکس PNG یا ویدیوی ساخته‌شده را شریک بساز.
+**حریم خصوصی.** همهٔ کارها روی دستگاه خودت انجام می‌شود. پروژه می‌تواند فایل‌های اصلی، آهنگ و فونت را در خود داشته باشد. تمام عکس‌های آلبوم و فونت ذخیره‌شده را می‌توان از فایل HTML بیرون کشید. برای خصوصی نگه داشتن فایل‌های اصلی، عکس PNG یا ویدیوی ساخته‌شده را شریک بساز.
 
 </div>
 
@@ -117,7 +150,9 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 
 ## Русский
 
-На GitHub выберите **Code → Download ZIP**. Распакуйте архив и дважды щёлкните по файлу **index.html** в корневой папке. Файл работает без интернета в современном браузере на компьютере. Установка и сервер не нужны. Чтобы сменить язык, нажмите кнопку с глобусом.
+Скачайте **index.html** со [страницы релизов](https://github.com/najigroup/ASCII-Portrait-Studio/releases/latest) и дважды щёлкните по нему. Если вы выбрали **Code → Download ZIP**, сначала распакуйте архив и откройте **index.html** в корневой папке. Редактор работает без интернета в современном браузере на компьютере. Чтобы сменить язык, нажмите кнопку с глобусом.
+
+В Windows x64 можно воспользоваться установщиком **Glyph-Setup-x64.exe** без цифровой подписи. Он добавит ярлыки на рабочий стол и в меню «Пуск» для вашей учётной записи. Для обновления или удаления программы запустите установщик повторно. Проекты и данные браузера сохранятся.
 
 ### Создайте первый портрет
 
@@ -126,11 +161,18 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 3. Выберите эффект, палитру и символы. Настройте кадрирование и детализацию. В режиме сравнения передвиньте разделитель, чтобы увидеть оригинал.
 4. Во время воспроизведения нажмите на портрет, чтобы пустить волну. Для снимка поставьте анимацию на паузу. В меню проекта можно сохранить работу и открыть её позже.
 
+### Соберите историю из фотографий
+
+1. Выберите **Templates → Love story** и добавьте два портрета. Первый портрет окружат сердечки, на второй посыплются лепестки. В конце оба портрета появятся внутри сердца под звёздами. Для слайд-шоу (**Slideshow**) импортируйте или перетащите в редактор сразу от 2 до 12 фотографий.
+2. В окне **Photo story** измените порядок фотографий стрелками. Добавьте надпись, выберите переход **Fade**, **Wipe** или **Cut** и укажите общую длительность ролика в целых секундах от 5 до 60.
+3. По умолчанию сохраняется текущий звук (**Keep current audio**). Можно выключить его (**Mute audio**), выбрать мелодию **Music box** или загрузить свой файл (**Choose music**). Нажмите **Create story** для просмотра.
+4. Для редактирования альбома вернитесь в **Media → Photo story**. В альбомах недоступны ручная разметка лица и удаление фона. Команда **Project → Save project** сохраняет все снимки для дальнейшего редактирования.
+
 ### Зелёные киноэффекты
 
 Выберите **Cipher Rain** для дождя из символов, **Face Scan** для сканирования лица или **Ghost Signal** для помех и двойного изображения. В разделе **Adjust → Hacker mode** настройте плотность символов, включите или отключите полосы ЭЛТ и измените надпись терминала. Для точного расположения рамки укажите точки лица в разделе **Media**.
 
-Терминал и проценты на экране декоративные. Эффекты сохраняются в PNG, GIF, MP4, WebM и интерактивном HTML. Старые проекты можно открыть в новой версии. Для новых проектов потребуется версия 2.2 или выше.
+Выберите **Templates → Green network**, чтобы увидеть **Digital globe**, **Iris scan** и **Fingerprint**. Сканеры, терминал и индикаторы на экране декоративные. Эффекты сохраняются в PNG, GIF, MP4, WebM и интерактивном HTML.
 
 ### Создайте ролик из трёх сцен
 
@@ -142,11 +184,17 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 
 1. Нажмите **Romance** над списком эффектов, чтобы создать три сцены с **Heart Glow**, **Rose Petals** и **Starlight**. Если поле надписи пустое, редактор добавит признание в любви. Ваша надпись и настройки звука сохранятся.
 2. В разделе **Type → On-screen text** напишите своё сообщение. Кнопка **Next love note** по очереди предлагает шесть фраз. Любую можно изменить. Поле вмещает до 60 единиц UTF-16. Многие эмодзи занимают две единицы.
-3. Выберите стиль **Typing**, **Romantic**, **Fade** или **Fixed**. Поместите надпись сверху (**Top**), по центру (**Center**) или снизу (**Bottom**).
+3. Отдельно настройте шрифт (**Title font**), цвет (**Color**) и размер надписи (**Text size**). Кроме **Typing**, **Romantic**, **Fade** и **Fixed**, попробуйте **Rise** или **Pulse**. Поместите надпись сверху (**Top**), по центру (**Center**) или снизу (**Bottom**).
 
 ### Поделитесь стилем
 
-Нажмите **Shuffle effects** над списком из 24 эффектов, чтобы попробовать новую комбинацию. Команда **Project → Save preset without media or text** сохраняет стиль в файл `.preset.json` без медиафайлов и текста. Откройте другой портрет и выберите **Project → Load preset**. Исходное изображение и ваши надписи сохранятся.
+В **Templates** попробуйте **Birthday**, **Anniversary**, **Cinema**, **Starry night** или **Digital wave**. Кнопка **Shuffle effects** выбирает из 27 эффектов. Команда **Project → Save preset without media or text** сохраняет стиль в файл `.preset.json` без медиафайлов и текста. Откройте другой портрет и выберите **Project → Load preset**. Исходное изображение и ваши надписи сохранятся.
+
+### Сохраните или восстановите проект
+
+Выберите **Project → Save project**, чтобы сохранить файл `.glyph.json`. Для продолжения работы выберите **Open project**. Версия 2.3 открывает предыдущие проекты серии 2. Для новых проектов используйте версию 2.3 или новее.
+
+Откройте **Project → Autosave & recovery**. Чтобы вернуться к предыдущему черновику, нажмите **Restore draft** до включения **Autosave this session**. Браузер хранит одну копию с медиафайлами и заменяет её при каждом сохранении. В начале каждого сеанса автосохранение выключено. При включении веб-камеры оно отключается. Для восстановления откройте редактор по тому же пути в том же профиле браузера. **Delete draft** удаляет копию. Данные браузера могут быть недоступны или удалены, поэтому сохраните проект отдельным файлом.
 
 ### Камера и звук
 
@@ -159,6 +207,6 @@ Use the **Shuffle effects** icon above the 24 effects to try a new combination. 
 - **PNG** сохраняет один кадр. **SVG** сохраняет символы, их расположение и надпись. Шрифт и свечение могут отличаться. **TXT** содержит только символы портрета. Откройте его с моноширинным шрифтом и отключите перенос строк.
 - **GIF** сохраняется без звука, до 720 пикселей по длинной стороне и до 20 кадров в секунду. Для длинных роликов размер может уменьшиться.
 - **MP4** и **WebM** зависят от поддержки кодеков в браузере. До завершения экспорта оставайтесь на вкладке редактора. При ошибке попробуйте 720p и 24 кадра в секунду, сократите ролик или смените формат.
-- **HTML** создаёт интерактивную анимацию по одному кадру. Она работает без интернета, без воспроизведения исходного видео и музыки.
+- **HTML** воспроизводит всю историю из фотографий без интернета и звука. Для видео и веб-камеры анимация строится по одному кадру.
 
-**Конфиденциальность.** Обработка происходит на вашем устройстве. Проект может содержать исходные файлы, музыку и шрифт. Из HTML можно извлечь изображение и встроенный шрифт, если он есть. Чтобы сохранить исходные файлы в тайне, отправьте готовое изображение PNG или видео.
+**Конфиденциальность.** Обработка происходит на вашем устройстве. Проект может содержать исходные файлы, музыку и шрифт. Из HTML можно извлечь все фотографии альбома и встроенный шрифт. Чтобы сохранить исходные файлы в тайне, отправьте готовое изображение PNG или видео.

@@ -20,6 +20,6 @@ The studio must work from a single local HTML file with the network disconnected
 
 Include the browser version, operating system, steps to reproduce, expected result and actual result. For export issues, include the source type, output format, dimensions, frame rate and duration. List the checks you ran and any you could not run.
 
-Use the bundled sample or a synthetic test image. A project can contain original media and an HTML viewer contains a source frame. Review staged files with `git diff --cached --stat` and keep private recordings, projects and fonts out of the repository.
+Use the bundled sample or a synthetic test image. A project can contain original media and an HTML viewer contains a source frame or copies of every photo in a story. Review staged files with `git diff --cached --stat` and keep private recordings, projects and fonts out of the repository.
 
 Keep the [MIT license](LICENSE) and [bundled notices](docs/DEVELOPMENT.md#licenses) intact. Document the source and redistribution terms of any new third-party asset.

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111114">
   <meta name="description" content="Create and export moving ASCII portraits from photos, videos and a webcam. Processing stays in your browser.">
-  <title>Glyph 2.2 • ASCII Portrait Studio</title>
+  <title>Glyph 2.3 • ASCII Portrait Studio</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
   <script defer src="portrait.js"></script>
@@ -18,6 +18,9 @@
   <script defer src="sample.js"></script>
   <script defer src="interface.js"></script>
   <script defer src="exporter.js"></script>
+  <script defer src="album.js"></script>
+  <script defer src="drafts.js"></script>
+  <script defer src="stories.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -33,12 +36,15 @@
       <button id="lang" data-label="switchLang"><i data-i="globe"></i><span>EN</span></button>
       <button id="help" class="icon" data-label="help"><i data-i="help"></i></button>
       <span class="divider"></span>
+      <button class="action secondary" id="gallery" data-label="gallery"><i data-i="tiles"></i><span data-t="gallery"></span></button>
       <button class="action secondary" id="upload" data-label="upload"><i data-i="upload"></i><span data-t="upload"></span></button>
       <button class="action primary" id="export" data-label="export"><i data-i="download"></i><span data-t="export"></span></button>
     </nav>
   </header>
   <div class="inputs" hidden>
-    <input id="file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp,video/*">
+    <input id="pickPhotos" type="file" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/bmp">
+    <input id="pickSong" type="file" accept="audio/*">
+    <input id="file" type="file" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/bmp,video/*">
     <input id="audioFile" type="file" accept="audio/*">
     <input id="presetFile" type="file" accept=".json,.preset,application/json">
     <input id="projectFile" type="file" accept=".json,.glyph,application/json">
@@ -51,6 +57,7 @@
     <button id="savePreset"><i data-i="download"></i><span data-t="savePreset"></span></button>
     <button id="sample"><i data-i="picture"></i><span data-t="sample"></span></button>
     <button id="help2"><i data-i="help"></i><span data-t="help"></span></button>
+    <button id="backup"><i data-i="history"></i><span data-t="backup"></span><b id="draftLight" hidden></b></button>
     <p data-t="projectPrivacy"></p>
   </aside>
   <div id="editor">
@@ -72,6 +79,7 @@
         <button id="exitFull" hidden class="icon" data-label="exitFull"><i data-i="exit"></i></button>
         <div id="stageBottom">
           <div id="mediaShortcuts">
+            <button id="photoStory" data-label="photoStory"><i data-i="album"></i><span data-t="photoStory"></span></button>
             <button id="camera" data-label="camera" aria-pressed="false"><i data-i="video"></i><span data-t="camera"></span></button>
             <button id="music" data-label="music"><i data-i="music"></i><span data-t="music"></span><b id="beat" hidden></b></button>
           </div>
@@ -146,6 +154,11 @@
               <label class="stack"><span data-t="style"></span><span class="select"><select data-prop="titleStyle" id="titleStyle"></select><i data-i="chevron"></i></span></label>
               <label class="stack"><span data-t="position"></span><span class="select"><select data-prop="titlePosition" id="titlePosition"></select><i data-i="chevron"></i></span></label>
             </div>
+            <div class="row titleFormat">
+              <label class="select"><select data-prop="titleFont" id="titleFont" data-label="titleFont"></select><i data-i="chevron"></i></label>
+              <label><span data-t="titleColor"></span><input type="color" data-prop="titleColor" data-label="titleColor"></label>
+            </div>
+            <div data-ranges="titleSize"></div>
           </div>
           <div class="block">
             <label class="stack"><strong data-t="chars"></strong><span class="select"><select data-prop="chars" id="chars"></select><i data-i="chevron"></i></span></label>
@@ -174,7 +187,7 @@
             <div data-ranges="zoom panX panY"></div>
             <label class="stack"><strong data-t="cameraMove"></strong><span class="select"><select id="motionPath" data-prop="cameraMove"></select><i data-i="chevron"></i></span></label>
           </div>
-          <div class="block">
+          <div class="block" id="backgroundPanel">
             <strong data-t="background"></strong>
             <label class="row"><span data-t="cutout"></span><input type="checkbox" data-prop="cutout"></label>
             <button id="mask" class="wide secondary" aria-pressed="false"><i data-i="cut"></i><span data-t="mask"></span></button>
@@ -185,9 +198,10 @@
           <div class="block">
             <div class="row clip"><canvas id="thumb" width="120" height="120"></canvas><div><strong id="sourceName"></strong><small id="sourceSize" dir="ltr"></small></div></div>
             <button id="change" class="wide secondary"><i data-i="upload"></i><span data-t="change"></span></button>
+            <button id="editPhotos" class="wide secondary"><i data-i="album"></i><span data-t="photoStory"></span></button>
             <button id="live" class="wide secondary"><i data-i="video"></i><span data-t="camera"></span></button>
           </div>
-          <div class="block">
+          <div class="block" id="landmarksPanel">
             <strong data-t="align"></strong>
             <p id="faceState"></p>
             <button class="wide secondary" id="auto"><i data-i="scan"></i><span data-t="auto"></span></button>
@@ -208,6 +222,47 @@
       </div>
     </aside>
   </div>
+  <dialog id="collection" class="panel localized" aria-labelledby="galleryTitle">
+    <div class="panelHead"><h2 id="galleryTitle" data-t="gallery"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
+    <div id="galleryGrid"></div>
+    <p data-t="galleryHint"></p>
+  </dialog>
+  <dialog id="builder" class="panel localized" aria-labelledby="builderTitle">
+    <div class="panelHead"><h2 id="builderTitle" data-t="photoStory"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
+    <div class="segments">
+      <button id="couple"><i data-i="heart"></i><span data-t="couple"></span></button>
+      <button id="slides"><i data-i="album"></i><span data-t="slides"></span></button>
+    </div>
+    <p id="buildHint"></p>
+    <div class="row albumHeader">
+      <button id="addPhotos" class="secondary"><i data-i="upload"></i><span data-t="addPhotos"></span></button>
+      <output dir="ltr" id="imageCount"></output>
+      <button id="startOver" data-t="emptyPhotos"></button>
+    </div>
+    <div id="pictures" dir="ltr"></div>
+    <label class="stack"><span data-t="title"></span><input type="text" dir="auto" id="storyText" maxlength="60" autocomplete="off"></label>
+    <div class="frameActions builderRow">
+      <label class="stack"><span data-t="transition"></span><span class="select"><select id="storyBlend"></select><i data-i="chevron"></i></span></label>
+      <label class="stack"><span data-t="seconds"></span><input type="number" step="1" min="5" max="60" value="12" id="storySeconds" dir="ltr"></label>
+    </div>
+    <label class="stack"><span data-t="music"></span><span class="select"><select id="storyAudio">
+      <option value="keep" data-t="keepSound"></option><option value="mute" data-t="mute"></option>
+      <option value="musicbox" data-t="musicbox"></option><option value="upload" data-t="addTrack"></option>
+    </select><i data-i="chevron"></i></span></label>
+    <button hidden class="wide secondary" id="storySong"><i data-i="music"></i><span></span></button>
+    <p id="storyStatus" role="status"></p>
+    <button class="primary wide" id="makeStory"><i data-i="film"></i><span data-t="makeStory"></span></button>
+  </dialog>
+  <dialog id="recovery" class="panel localized" aria-labelledby="recoveryTitle">
+    <div class="panelHead"><h2 id="recoveryTitle" data-t="backup"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
+    <p data-t="saveHint"></p>
+    <label class="row"><strong data-t="saveAuto"></strong><input type="checkbox" id="autosave"></label>
+    <p id="draftStatus" role="status"></p>
+    <div class="frameActions">
+      <button class="primary" id="recover" data-t="recover"></button>
+      <button class="secondary" id="erase" data-t="erase"></button>
+    </div>
+  </dialog>
   <dialog id="guide" class="panel localized">
     <div class="panelHead"><h2 data-t="help"></h2><button class="icon close" data-label="close"><i data-i="close"></i></button></div>
     <p data-t="guide"></p><div id="keys"></div>

@@ -18,7 +18,7 @@ const policy = [
   'img-src data: blob:', 'font-src data: blob:', 'media-src data: blob:', "connect-src 'none'",
   "base-uri 'none'", "form-action 'none'", "object-src 'none'"
 ].join('; ');
-const notices = [src('LICENSE-ORIGINAL.txt'), src('fonts/OFL.txt'), existsSync(join(base,'src/vision-assets/LICENSE-YUNET.txt')) ? src('vision-assets/LICENSE-YUNET.txt') : ''].join('\n');
+const notices = [read('LICENSE'), src('LICENSE-ORIGINAL.txt'), src('fonts/OFL.txt'), existsSync(join(base,'src/vision-assets/LICENSE-YUNET.txt')) ? src('vision-assets/LICENSE-YUNET.txt') : ''].join('\n');
 const html = src('template.html')
   .replace('<meta charset="utf-8">', m => m + '\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">')
   .replaceAll('"icon.svg"', '"' + icon + '"')
@@ -31,7 +31,7 @@ const html = src('template.html')
   .replace('</body>', () => '<template id="licenses"><pre>' +
     notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;') +
     '</pre></template>\n' + scripts.join('\n') + '\n</body>');
-if (scripts.length !== 11 || /<script[^>]+\bsrc=|<link rel="stylesheet"|url\(fonts\//.test(html)) {
+if (scripts.length !== 14 || /<script[^>]+\bsrc=|<link rel="stylesheet"|url\(fonts\//.test(html)) {
   throw new Error('Review the template and its assets before distributing this build.');
 }
 const target = join(base, 'index.html');

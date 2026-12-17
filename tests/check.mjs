@@ -4,6 +4,10 @@ import { File } from 'node:buffer';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Script, createContext } from 'node:vm';
 import './score.mjs';
+import './drafts.mjs';
+import './titles.mjs';
+import './portable23.mjs';
+import './album.mjs';
 import './presets.mjs';
 import { checkCinema } from './cinema.mjs';
 

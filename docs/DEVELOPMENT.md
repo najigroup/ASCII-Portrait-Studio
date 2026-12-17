@@ -23,6 +23,8 @@ All paths below are relative to [src](../src/).
 | `template.html`, `studio.css`, `icon.svg` | Controls, dialogs, responsive layout and application icon |
 | `interface.js` | English and Dari strings, labels and UI helpers |
 | `studio.js` | Editor state, events, playback, face alignment and project operations |
+| `stories.js`, `album.js` | Gallery, photo ordering and timed photo composition for preview and export |
+| `drafts.js` | Opt-in local project recovery with IndexedDB |
 | `portrait.js` | Canvas renderer, effects, pointer interaction, SVG and text output |
 | `media.js`, `sample.js` | Local media, camera lifetime, audio analysis and bundled portrait |
 | `vision.js` | Face landmarks and still-image masking |
@@ -54,7 +56,7 @@ Video uses WebCodecs when available and can fall back to real-time MediaRecorder
 
 `await GlyphProject.save(state)` returns a project Blob. `await GlyphProject.open(file, defaults)` validates the version, settings, points and embedded files before returning editor data. The sample uses a reference to the bundled image. Other projects may contain the original photo or video, soundtrack, custom font or a camera snapshot.
 
-`await GlyphProject.viewer(source, config, marks, sample, font)` returns an HTML Blob with a recoverable source frame and the selected custom font. The viewer animates that still without playing the source video or audio. Treat both file types as private and check font embedding rights before sharing.
+`await GlyphProject.viewer(source, config, marks, sample, font)` returns an HTML Blob with a recoverable source frame or copies of all album photos and the selected custom font. The viewer animates that still without playing the source video or audio. Treat both file types as private and check font embedding rights before sharing.
 
 ## Manual checks
 
@@ -64,6 +66,8 @@ Video uses WebCodecs when available and can fall back to real-time MediaRecorder
 4. Seek through a short video. Add and remove a soundtrack. Deny camera access and verify that file import still works. If a camera is available, grant access, stop it and check that the browser releases it.
 5. Inspect a transparent PNG over a colored background. Open SVG and text exports and check the characters. Open the HTML viewer offline and test Space, R and F for pause, replay and full screen.
 6. Export a five-second 720p clip at 24 fps. Play each supported video format and check duration and sound. Check GIF playback, cancel an export and confirm a second export can finish.
+7. Create a Love story with two photos. Inspect the heart in the last scene. Reorder a three-photo slideshow, save it and check the order after reopening the project. Verify the silent HTML export cycles through the photos.
+8. Enable autosave in a clean browser profile. Wait for a timestamp, reload, recover and then remove the test draft. Check that the opt-in is off after reloading.
 
 ## Licenses
 
@@ -71,4 +75,4 @@ The project uses the [MIT license](../LICENSE). The build embeds the [original M
 
 ## Versioned releases
 
-Update [VERSION](../VERSION) and the matching [changelog](../CHANGELOG.md) section together. The [release script](../scripts/release.mjs) validates the checked-out project and prepares the standalone HTML attachment. It uses GitHub CLI and a clean checkout. Use `node scripts/release.mjs` for a dry run. To publish from the current revision of main, use `node scripts/release.mjs --publish` with release permissions. Existing releases are never overwritten.
+Update [VERSION](../VERSION) and the matching [changelog](../CHANGELOG.md) section together. The [release script](../scripts/release.mjs) validates the checked-out project and prepares the standalone HTML, optional [Windows setup](../windows/README.md) and SHA256SUMS.txt. It uses GitHub CLI and a clean checkout. Use `node scripts/release.mjs` for a dry run. Add the option `--windows` to also test the installer build. That build and actual publication require Go 1.21 or newer. To publish from the current revision of main, use `node scripts/release.mjs --publish` with release permissions. Existing releases are never overwritten.

@@ -3,6 +3,9 @@
   const $=id=>document.getElementById(id);
   const all=s=>Array.from(document.querySelectorAll(s));
   const icons={
+    tiles:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/>',
+    album:'<rect x="6" y="3" width="15" height="15" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M6 15l4-4 3 3 3-4 5 5"/><circle cx="11" cy="7.5" r="1"/>',
+    history:'<path d="M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6M12 7v5l3 2"/>',
     globe:'<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c-5.3 5.2-5.3 13.8 0 19 5.3-5.2 5.3-13.8 0-19Z"/>',
     help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.8 2.7 0 1 1 4.2 2.4c-.9.55-1.4 1-1.4 2.1M12 17v.1"/>',
     upload:'<path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
@@ -69,6 +72,26 @@
   let language=0;
   try{language=localStorage.getItem('glyph-language')==='en'?1:0}catch{}
   Object.assign(strings,{
+    gallery:['قالب‌ها','Templates'],galleryHint:['قالب را روی پروژه‌ات امتحان کن. با دکمهٔ برگشت می‌توانی تنظیمات قبلی را برگردانی.','Try a look on your portrait. Undo brings back your previous settings.'],
+    photoStory:['داستان تصویری','Photo story'],slides:['نمایش عکس‌ها','Slideshow'],couple:['داستان دو نفره','Love story'],
+    coupleHelp:['دو عکس انتخاب کن. نخست هر عکس جدا نمایش داده می‌شود و در پایان هر دو در یک قلب قرار می‌گیرند.','Choose two photos. Each gets a scene, then both appear in a single heart.'],
+    slidesHelp:['از ۲ تا ۱۲ عکس انتخاب کن. با پیکان‌ها ترتیب نمایش را تغییر بده.','Choose 2 to 12 photos. Use the arrows to change the order.'],
+    twoPhotos:['۲ عکس','2 photos'],manyPhotos:['۲ تا ۱۲ عکس','2 to 12 photos'],addPhotos:['افزودن عکس','Add photos'],
+    emptyPhotos:['پاک کردن فهرست','Clear list'],makeStory:['ساخت کلیپ','Create story'],keepSound:['حفظ صدای فعلی','Keep current audio'],
+    seconds:['مدت به ثانیه','Duration in seconds'],removePhoto:['حذف عکس','Remove photo'],earlier:['یک جای عقب','Move earlier'],later:['یک جای جلو','Move later'],
+    invalidAlbum:['برای این حالت فقط عکس انتخاب کن و تعداد عکس‌ها را بررسی کن.','Choose photos only and check the number of images.'],
+    badTime:['مدت را بین ۵ تا ۶۰ ثانیه انتخاب کن.','Use a whole number from 5 to 60 seconds.'],
+    busyAlbum:['آماده‌سازی عکس‌ها…','Preparing photos…'],photos:['عکس','photos'],storyWarning:['فایل HTML شامل نسخه‌ای از تمام عکس‌های آلبوم است.','This HTML viewer includes a copy of every photo in the album.'],
+    backup:['ذخیرهٔ خودکار و بازیابی','Autosave & recovery'],saveAuto:['ذخیرهٔ خودکار برای این جلسه','Autosave this session'],
+    saveHint:['با فعال‌کردن این گزینه، آخرین پروژه همراه با عکس‌ها و صدا در همین مرورگر جایگزین نسخهٔ قبلی می‌شود. از کمرهٔ زنده چیزی ذخیره نمی‌شود. فایل پروژه را جداگانه هم ذخیره کن.','Saves the latest project, including media, in this browser. Replaces the previous draft. Live webcam feeds are excluded. Save a separate project file for safekeeping.'],
+    recover:['بازیابی نسخه','Restore draft'],erase:['حذف نسخه','Delete draft'],eraseConfirm:['تأیید حذف','Confirm deletion'],
+    draftEmpty:['نسخه‌ای برای بازیابی نیست.','No draft saved yet.'],draftError:['ذخیره در این مرورگر ممکن نشد. از «ذخیرهٔ پروژه» استفاده کن.','Storage unavailable. Use Save project instead.'],
+    draftSaved:['آخرین ذخیره','Last saved'],draftPending:['در حال ذخیره…','Saving…'],draftCam:['ذخیرهٔ خودکار در حالت کمره متوقف است.','Autosave pauses while the webcam is live.'],
+    titleFont:['فونت نوشته','Title font'],titleColor:['رنگ متن','Color'],titleSize:['اندازهٔ نوشته','Text size'],autoFont:['فونت خودکار','Auto font'],rise:['حرکت به بالا','Rise'],pulse:['تپش','Pulse'],
+    globe:['کرهٔ دیجیتال','Digital globe'],irisScan:['اسکن عنبیه','Iris scan'],printScan:['اسکن اثر انگشت','Fingerprint'],
+    hackerStory:['شبکهٔ سبز','Green network'],cinemaStory:['سینمایی','Cinema'],birthdayStory:['تولد','Birthday'],anniversaryStory:['سالگرد','Anniversary'],
+    starsStory:['شب پرستاره','Starry night'],signalStory:['موج دیجیتال','Digital wave'],
+    wish:['تولدت مبارک!','Happy birthday!'],anniversaryWish:['سالگردمان مبارک','Happy anniversary'],pairWish:['قصهٔ ما دو نفر','Our story'],
     hearts:['قلب نورانی','Heart Glow'],petals:['گلبرگ رز','Rose Petals'],starlight:['نور ستاره‌ها','Starlight'],
     musicbox:['جعبهٔ موسیقی','Music box'],romance:['عاشقانه','Romance'],remix:['ترکیب تصادفی','Shuffle effects'],
     title:['متن روی تصویر','On-screen text'],style:['سبک نوشته','Text style'],position:['جای نوشته','Position'],
@@ -136,9 +159,9 @@
     hologram:['هولوگرام','Hologram'],parallax:['عمق سه‌بعدی','3D Parallax'],dna:['مارپیچ DNA','DNA Helix'],terminal:['ترمینال','Terminal'],typewriter:['ماشین تحریر','Typewriter'],
     wave:['موج','Wave'],orbit:['مدار','Orbit'],prism:['منشور','Prism'],embers:['جرقه‌ها','Embers'],scan:['اسکن','Scan Lines'],echo:['پژواک','Echo']
   });
-  const effects={cipher:'phosphor',trace:'phosphor',signal:'phosphor',wire:'sky',vortex:'phosphor',hearts:'rose',petals:'rose',starlight:'iris',classic:'ember',matrix:'mint',glitch:'rose',reveal:'pearl',burst:'ember',hologram:'sky',parallax:'iris',dna:'mint',
+  const effects={cipher:'phosphor',trace:'phosphor',signal:'phosphor',globe:'phosphor',irisScan:'phosphor',printScan:'phosphor',wire:'sky',vortex:'phosphor',hearts:'rose',petals:'rose',starlight:'iris',classic:'ember',matrix:'mint',glitch:'rose',reveal:'pearl',burst:'ember',hologram:'sky',parallax:'iris',dna:'mint',
     terminal:'mint',typewriter:'pearl',wave:'sky',orbit:'rose',prism:'iris',embers:'ember',scan:'sky',echo:'rose'};
-  const ranges={scoreLevel:[0,1,.01],density:[0,1,.01],detail:[50,175,1],brightness:[.5,1.5,.01],contrast:[.5,2,.01],sharpness:[0,2,.01],glow:[0,1,.01],motion:[0,2,.01],speed:[.25,2,.05],duration:[5,60,1],size:[.7,1.4,.01],zoom:[1,3,.01],panX:[-1,1,.01],panY:[-1,1,.01]};
+  const ranges={titleSize:[.6,1.8,.05],scoreLevel:[0,1,.01],density:[0,1,.01],detail:[50,175,1],brightness:[.5,1.5,.01],contrast:[.5,2,.01],sharpness:[0,2,.01],glow:[0,1,.01],motion:[0,2,.01],speed:[.25,2,.05],duration:[5,60,1],size:[.7,1.4,.01],zoom:[1,3,.01],panX:[-1,1,.01],panY:[-1,1,.01]};
   const swatches={phosphor:'#3dff65',ember:'#ff762d',pearl:'#f1f0eb',mint:'#31dc97',sky:'#49caff',iris:'#b487ff',rose:'#ff679a',photo:'conic-gradient(#ffca62,#e85a6b,#9654fe,#498aff,#25d8aa,#ffca62)',gradient:'linear-gradient(140deg,#ffe27c,#f6623e,#922ad2)'};
   const alphabet={classic:'.,:;!-~=+ivx?toafnuJXpZCkhw8O0%#@M',binary:'01001000 01101001',minimal:'.:-=+*#%@',code:'.:<>/[]{}()!$&%#@',latin:'Abcdefghijklmnopqrstuvwxyz',russian:'АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШ',dari:'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی',pashto:'ا ب پ ت ټ ث ج چ ح خ څ ځ د ډ ذ ر ړ ز ژ ږ ښ ګ ڼ ې',custom:''};
   const t=k=>strings[k]?.[language]??k;
@@ -169,7 +192,10 @@
       opt.dataset.t=value;$(id).append(opt);
     });
   }
-  options('titleStyle',['type','love','fade','fixed']);
+  options('titleStyle',['type','love','fade','rise','pulse','fixed']);
+  options('storyBlend',['fade','wipe','cut']);
+  options('titleFont',['auto','sans','serif','mono','arabic','custom']);
+  $('titleFont').options[0].dataset.t='autoFont';
   options('titlePosition',['top','center','bottom']);
   options('motionPath',['still','drift','dolly']);
   options('blend',['fade','wipe','cut']);
@@ -212,7 +238,7 @@
     all('[data-key]').forEach(b=>pressed(b,String(config[b.dataset.key])===b.dataset.value));
     const cinema=effects[config.effect]==='phosphor';
     document.body.classList.toggle('cinematic',cinema);
-    $('cinema').hidden=!['cipher','trace','signal'].includes(config.effect);
+    $('cinema').hidden=!['cipher','trace','signal','globe','irisScan','printScan'].includes(config.effect);
     document.body.classList.toggle('romantic',['hearts','petals','starlight'].includes(config.effect));
     $('clearTitle').disabled=!config.title;
     $('volume').hidden=config.score==='off';

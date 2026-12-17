@@ -228,7 +228,7 @@ export async function checkCinema(script, project) {
   const context = { document: { createElement: () => canvas() }, clearTimeout };
   script.runInNewContext(context);
   const signatures = new Set();
-  for (const effect of ['classic', 'cipher', 'trace', 'signal', 'wire', 'vortex', 'hearts', 'petals', 'starlight']) {
+  for (const effect of ['classic', 'cipher', 'trace', 'signal', 'globe', 'irisScan', 'printScan', 'wire', 'vortex', 'hearts', 'petals', 'starlight']) {
     const config = { ...defaults, effect, palette: 'phosphor', caption: 'کُد 01', detail: 50,
       loop: true, duration: 7, glow: .4 };
     const saved = await project.save({ config, sample: true });
