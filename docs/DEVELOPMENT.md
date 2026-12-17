@@ -12,7 +12,7 @@ node tests/check.mjs
 
 The first command regenerates [index.html](../index.html). The second builds in memory and fails if the file on disk differs. The [test script](../tests/check.mjs) checks JavaScript syntax, embedded assets, GIF output, cancellation and project loading. Open `index.html` directly to test browser behavior. Running the studio needs neither Node.js nor a server.
 
-[build.mjs](../build.mjs) reads [src/template.html](../src/template.html), replaces local assets with inline data, adds a content security policy and appends the scripts in template order. When adding a script, follow the existing deferred script tag format and review the script count check in the build.
+[build.mjs](../build.mjs) reads [src/template.html](../src/template.html), replaces local assets with inline data, adds a content security policy and appends the scripts in template order. Each JavaScript file in the top level of `src/` needs one deferred script tag in the template. The build reports duplicate or missing files.
 
 ## Source map
 
@@ -22,6 +22,7 @@ All paths below are relative to [src](../src/).
 | --- | --- |
 | `template.html`, `studio.css`, `icon.svg` | Controls, dialogs, responsive layout and application icon |
 | `interface.js` | English and Dari strings, labels and UI helpers |
+| `history.js` | Undo and redo, grouping consecutive edits from the same gesture |
 | `studio.js` | Editor state, events, playback, face alignment and project operations |
 | `stories.js`, `album.js` | Gallery, photo ordering and timed photo composition for preview and export |
 | `drafts.js` | Opt-in local project recovery with IndexedDB |

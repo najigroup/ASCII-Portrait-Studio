@@ -4,6 +4,7 @@ import { File } from 'node:buffer';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Script, createContext } from 'node:vm';
 import './score.mjs';
+import './history.mjs';
 import './drafts.mjs';
 import './titles.mjs';
 import './portable23.mjs';
@@ -34,7 +35,8 @@ const page = read('index.html').replace(/<script\b([^>]*)>([\s\S]*?)<\/script\s*
     return '';
   });
 assert.ok(page.includes('font-family:Arabic') && page.includes('#stage{') && page.includes('[hidden]{display:none!important}'), 'Missing base CSS');
-assert.ok(scripts > 0, 'Missing inline scripts');
+assert.equal(scripts, modules.size, 'The bundle must include all editor scripts');
+assert.ok(page.includes('Glyph ' + read('VERSION').trim() + ' • ASCII Portrait Studio'));
 const policy = page.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/i)?.[1];
 assert.match(policy, /default-src 'none'(?:;|$)/);
 assert.match(policy, /connect-src 'none'(?:;|$)/);

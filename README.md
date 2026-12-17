@@ -1,73 +1,48 @@
-<p align="center"><img src="src/icon.svg" width="56" alt="Glyph"></p>
-
 # ASCII Portrait Studio
 
-Turn a photo, video or webcam feed into an animated portrait drawn with letters. Combine up to 12 photos into a story with titles and music. The entire editor runs locally in **one HTML file**.
+Glyph draws a moving portrait with letters. Give it a photo, a video or your webcam feed. The editor, fonts and face detector all fit in one HTML file that runs offline.
 
-**[Download HTML or Windows setup](https://github.com/najigroup/ASCII-Portrait-Studio/releases/latest)** · [Download ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip) · [English](docs/GUIDE.md#english) · [دری](docs/GUIDE.md#dari) · [Русский](docs/GUIDE.md#russian) · [Changes in 2.3.0](CHANGELOG.md)
+**[Download index.html](https://github.com/najigroup/ASCII-Portrait-Studio/releases/latest/download/index.html)** · [Windows setup](https://github.com/najigroup/ASCII-Portrait-Studio/releases/latest) · [Source ZIP](https://github.com/najigroup/ASCII-Portrait-Studio/archive/refs/heads/main.zip) · [Changes in 2.3.1](CHANGELOG.md)
 
-<p align="center"><img src="docs/preview.gif" width="640" alt="An animated green ASCII portrait with falling code, a scanning line and signal distortion"></p>
+<p align="center"><img src="docs/preview.gif" width="640" alt="An ASCII portrait in green with falling code and a moving scan line"></p>
 
-## Make a photo story
+## Run it offline
 
-1. Open **Templates → Love story** for two photos. Each gets a scene before both appear inside one heart. For a slideshow, drop 2 to 12 photos onto the editor at once.
-2. In **Photo story**, use the arrows to reorder photos. Add a message, choose **Fade**, **Wipe** or **Cut** and set the total duration to 5 to 60 seconds.
-3. Keep the current sound, mute it, pick **Music box** or choose a local track. Click **Create story** to preview. Return to **Media → Photo story** to change the album.
+Double-click `index.html` to open it in your browser. If you downloaded the ZIP, extract it first. You can try the sample right away. The editor starts in Dari. Click **EN** for English.
 
-The eight templates also include **Birthday**, **Anniversary**, **Cinema**, **Starry night**, **Digital wave** and **Green network**.
+On Windows x64, the optional [installer](windows/README.md) adds desktop and Start menu shortcuts to the same local page. The installer is unsigned.
 
-## Neon green cinema
+[English guide](docs/GUIDE.md#english) · [راهنمای دری](docs/GUIDE.md#dari) · [Руководство на русском](docs/GUIDE.md#russian)
 
-The studio opens in **Cipher Rain**. Try **Templates → Green network** for **Digital globe**, **Iris scan** and **Fingerprint**. The scanners and terminal are decorative animations. Use **Adjust → Hacker mode** to change the code density, toggle CRT lines or replace **ACCESS GRANTED** with your own message.
+<div dir="rtl">
+
+## شروع کار به دری
+
+فایل **index.html** را دانلود کن و روی آن دو بار کلیک کن. پس از دانلود، بدون انترنت هم کار می‌کند. اگر فایل ZIP را گرفتی، اول آن را از حالت فشرده بیرون بکش.
+
+برای شروع، روی عکس نمونه کلیک کن تا موج حروف را ببینی. بعد با «انتخاب فایل» عکس خودت را باز کن. در بخش «حروف»، یک کلمه در «متن دلخواه» بنویس تا چهره‌ات با حروف همان کلمه ساخته شود. برای نوشتن یک جمله روی عکس، از «متن روی تصویر» استفاده کن.
+
+برای ساختن کلیپ، از «قالب‌ها» گزینهٔ «داستان دو نفره» را انتخاب کن. دو عکس اضافه کن، پیامت را بنویس، آهنگ را انتخاب کن و «ساخت کلیپ» را بزن. در صحنهٔ آخر، هر دو عکس در یک قلب کنار هم می‌آیند.
+
+برای گرفتن عکس یا ویدیوی نهایی، «ذخیره» را بزن. اگر بعداً می‌خواهی چیزی را تغییر بدهی، از منوی «پروژه» یک نسخه هم با «ذخیرهٔ پروژه» نگه دار. فایل پروژه عکس‌ها و آهنگت را هم در خود دارد.
+
+</div>
+
+## Try the sample
+
+Click the playing portrait to send a ripple through the letters. Press **Space** to pause. Drag your own photo onto the preview, then open **Type**.
+
+- **Custom text** supplies the letters that draw the face. Try a short word with a mix of wide and narrow letters, such as `WILLOW`.
+- **On-screen text** adds a readable title. Give it a separate font, size, color and animation.
+
+Open **Templates → Green network** to cycle through a spinning globe and simulated iris and fingerprint scans. Change the terminal message in **Adjust → Hacker mode**.
 
 | Cipher Rain | Face Scan | Ghost Signal |
 | :---: | :---: | :---: |
 | [![Falling neon characters](docs/gallery/cipher.jpg)](docs/gallery/cipher.jpg) | [![Circular face scan](docs/gallery/trace.jpg)](docs/gallery/trace.jpg) | [![Green video ghosting](docs/gallery/signal.jpg)](docs/gallery/signal.jpg) |
 
-Choose **Classic** to return to the original amber look. All 27 effects work with local photos, videos and the webcam.
-
-## Make a short film
-
-- Turn on **3 scenes** and try **Cipher Rain**, **Wireframe** and **Vortex**. Pick an effect and palette for each third of the clip. Choose **Fade**, **Wipe** or **Cut**, or try the **Shuffle effects** icon.
-- Click **Romance** above the effects for **Heart Glow**, **Rose Petals** and **Starlight**. It keeps your title or adds a love note if the field is empty. Edit it in **Type → On-screen text** or cycle through six suggestions with **Next love note**.
-- Choose a title font, color and size independently of the portrait letters. Try **Rise** or **Pulse** for motion.
-- Use **Reframe** to drag and zoom. Try **Frame → Camera motion → Dolly** for a slow zoom.
-- **Sound FX** starts off. Romance leaves audio unchanged. Try **Music box** and adjust the volume in **Media** for the preview and supported video exports.
-
-## Start offline
-
-1. Download **index.html** from the latest release and double-click it. If you downloaded the ZIP, extract it first and open **index.html** in the top folder.
-2. Choose **EN** to switch from Dari to English. Drag a portrait onto the canvas or click **Import**. The built-in sample is ready to try.
-3. Pick an effect. Use **Type** to draw the face with your own words. Use **Frame** to crop, rotate or remove a simple background. Drag the divider under **Compare** to check your changes.
-4. Save an editable file with **Project → Save project** or choose **Export** for a finished portrait.
-
-No server, installation, account, API key or connection is needed after download. Try a recent desktop browser such as Chrome or Edge. Webcam capture requires browser permission.
-
-**Windows x64** · The optional unsigned **Glyph-Setup-x64.exe** installs the same editor for your account and adds desktop and Start menu shortcuts. Run setup again to update or uninstall. See the [Windows guide](windows/README.md).
-
-<div dir="rtl">
-
-## اجرای محلی
-
-فایل ZIP را دانلود کن و از حالت فشرده بیرون بکش. در پوشهٔ اصلی روی **index.html** دو بار کلیک کن. پس از دانلود به انترنت، نصب برنامه یا سرور نیاز نداری.
-
-از «قالب‌ها» گزینهٔ «داستان دو نفره» را برای دو عکس انتخاب کن تا در پایان هر دو در یک قلب ظاهر شوند. برای «نمایش عکس‌ها» از ۲ تا ۱۲ عکس را یک‌جا روی برنامه بکش. با پیکان‌ها ترتیب را تنظیم کن، پیامت را بنویس، آهنگ و مدت کلیپ را انتخاب کن و «ساخت کلیپ» را بزن.
-
-از «انتخاب فایل» یک عکس یا ویدیو باز کن. در بخش «حروف» متن دلخواهت را بنویس و یک افکت انتخاب کن. برای ادامهٔ کار در آینده، از منوی «پروژه» گزینهٔ «ذخیرهٔ پروژه» را بزن. برای گرفتن عکس یا ویدیوی نهایی از «ذخیره» استفاده کن.
-
-در «قالب‌ها» گزینهٔ «شبکهٔ سبز» را برای کرهٔ دیجیتال و اسکن‌های نمایشی امتحان کن. در «تنظیمات» بخش «حالت هکری» را باز کن تا تراکم کُدها، خطوط مانیتور و متن ترمینال را تغییر بدهی.
-
-برای یک کلیپ سه‌صحنه‌ای، «سه صحنه» را فعال کن و «باران کُد»، «توری سه‌بعدی» و «گردباد حروف» را امتحان کن. با «تنظیم قاب» جای چهره را عوض کن و در «برش» حرکت دوربین را انتخاب کن.
-
-«عاشقانه» را از بالای افکت‌ها بزن تا «قلب نورانی»، «گلبرگ رز» و «نور ستاره‌ها» پشت سر هم پخش شوند. در «حروف» زیر «متن روی تصویر» فونت، اندازه و رنگ پیام را تنظیم کن یا «جملهٔ عاشقانهٔ بعدی» را بزن.
-
-«صدای فیلم» در آغاز خاموش است و «عاشقانه» آن را روشن نمی‌کند. برای پیش‌نمایش و ویدیو «جعبهٔ موسیقی» را امتحان کن و بلندی صدا را در «رسانه» تنظیم کن.
-
-</div>
-
-## More effects
-
-The same sample portrait appears in every tile. Click a thumbnail to inspect the letters.
+<details>
+<summary>Compare 16 more effects on the same portrait</summary>
 
 | Classic | Matrix Rain | Glitch | Human to ASCII |
 | :---: | :---: | :---: | :---: |
@@ -85,35 +60,33 @@ The same sample portrait appears in every tile. Click a thumbnail to inspect the
 | :---: | :---: | :---: | :---: |
 | [![Prism](docs/gallery/prism.jpg)](docs/gallery/prism.jpg) | [![Embers](docs/gallery/embers.jpg)](docs/gallery/embers.jpg) | [![Scan Lines](docs/gallery/scan.jpg)](docs/gallery/scan.jpg) | [![Echo](docs/gallery/echo.jpg)](docs/gallery/echo.jpg) |
 
-## Editing
+</details>
 
-- **Media** detects eyes and lips on a single frame with a bundled [YuNet model](src/vision-assets/README.md). Chin placement is estimated. Manual face alignment and background removal are unavailable on albums.
-- **Adjust** changes detail, brightness, contrast, sharpness, glow, colors and motion. Add local music to drive the animation. A separate track replaces video audio.
-- **Type** includes English, Russian, Dari, Persian, Pashto, binary and symbol sets. Load your own TTF, OTF, WOFF or WOFF2 font. Each letter occupies a separate cell.
-- **Frame** offers 16:9, 9:16, 1:1 and 4:5. Automatic background removal works on stills and favors simple backgrounds. Freeze a webcam frame first.
-- **Shortcuts** include Space for playback, R for replay, F for full view, D for comparison, C for face points, Ctrl or Cmd with Z for undo and Shift with the same shortcut for redo.
+## Make a clip
 
-## Output
+For two portraits, choose **Templates → Love story**. Each photo gets a scene, then both appear inside a heart. For a slideshow, drop 2 to 12 photos onto the editor at once.
 
-| Format | Result |
+Use the arrows to reorder photos. Set the total length to 5 to 60 seconds, choose a transition and add a local track or **Music box**. Click **Create story** to preview. To change the order later, go back to **Media → Photo story**.
+
+## Save or share
+
+| What you want | What to save |
 | --- | --- |
-| MP4, WebM | 5 to 60 seconds at 24, 30 or 60 fps. Short-edge presets of 720, 1080, 1440 or 2160 pixels reach 3840 × 2160 at 16:9. MP4 uses AAC when available, with Opus as a fallback. Some players require AAC. |
-| GIF | Silent animation at up to 20 fps and 720 pixels on the longest side. Longer clips may use smaller dimensions. |
-| PNG | A still frame with optional transparency. |
-| SVG, TXT | SVG keeps the letters and on-screen title. TXT saves only the letter grid. Use a monospaced font. |
-| HTML | A silent interactive viewer with every album photo or one frame from a video or webcam. It can also include a custom font. |
-| .preset.json | Use **Project → Save preset without media or text** to share a style. Apply it with **Project → Load preset**. |
-| .glyph.json | Reopen with **Project → Open project**. Includes original media, music, font and settings. A webcam project stores a snapshot. |
+| A still image | Pause on the frame and export PNG. SVG keeps the letters and title. TXT keeps only the letter grid. |
+| A clip | Export MP4 or WebM for sound, or GIF for a silent animation. |
+| An interactive portrait | Export HTML. It plays silently and includes every album photo or one frame from a video or webcam. |
+| An editable copy | Choose **Project → Save project**. Reopen the `.glyph.json` file with **Open project**. |
+| Just the look | Choose **Project → Save preset without media or text** to share a `.preset.json` file. |
 
-Keep the tab visible during recording. Video encoding depends on hardware and browser support. The real-time fallback may drop frames on slower devices. The loop setting synchronizes the generated movements. Imported audio and video can still have a visible or audible cut at their endpoints.
+Keep the tab visible until the video finishes exporting. Browser support for video and audio codecs varies. If an export fails, try 720p at 24 fps or switch between MP4 and WebM.
 
-**Recovery** · Enable **Project → Autosave & recovery → Autosave this session** to keep one replaceable draft, including media, in this browser. Opening the webcam turns autosave off. Reopen the same editor path in the same browser profile to restore or delete the draft. Save a separate project file for long-term storage.
+**Before sharing**, review the result. Glyph processes media on your device, but project files can include the original footage, music and fonts. Photos can be extracted from the HTML viewer. The **Human to ASCII** effect shows the original image as it fades into letters.
 
-**Privacy** · Media stays on your device. Images can be extracted from projects and interactive HTML files. The Human to ASCII effect displays the original image during the transition. Review your output before sharing.
+You can turn on [autosave](docs/GUIDE.md#save-and-recover) for the current session. Each save replaces the previous draft. To recover it, open the same editor file in the same browser profile. Keep a separate project file for long-term storage.
 
-## Development
+## Build from source
 
-Edit the [sources](src/) and run the following commands with a recent Node.js version. No package installation is required.
+Edit the files in [src/](src/). From the repository root, use a recent Node.js release to rebuild the standalone page and run the checks. No package installation is required.
 
 ```sh
 node build.mjs
@@ -121,8 +94,10 @@ node build.mjs --check
 node tests/check.mjs
 ```
 
-[Developer guide](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Version](VERSION)
+[Developer guide](docs/DEVELOPMENT.md) · [Contributing](CONTRIBUTING.md) · [Version](VERSION)
 
 ## Credits and licenses
 
-Adapted from [Animated ASCII Portrait](https://github.com/aiwithaarzoo/animated-ASCII-portrait). The repository includes the [MIT license](LICENSE), [original MIT notice](src/LICENSE-ORIGINAL.txt), [Noto Sans Arabic font license](src/fonts/OFL.txt) and [YuNet MIT notice](src/vision-assets/LICENSE-YUNET.txt). The included sample and gallery show a generated fictional character.
+Glyph adapts [Animated ASCII Portrait](https://github.com/aiwithaarzoo/animated-ASCII-portrait). The sample portrait and gallery depict a generated fictional character. The bundled [YuNet model](src/vision-assets/README.md) locates facial landmarks on the device.
+
+[MIT license](LICENSE) · [Original MIT notice](src/LICENSE-ORIGINAL.txt) · [Noto Sans Arabic font license](src/fonts/OFL.txt) · [YuNet MIT notice](src/vision-assets/LICENSE-YUNET.txt)

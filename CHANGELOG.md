@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.1
+
+- Clarified the Dari and English hints for albums, exports and draft recovery.
+- Reworked the offline setup guide and the examples for custom lettering and titles.
+- Separated undo and redo from the controls, simplified template selection and made the build check every editor script.
+
 ## 2.3.0
 
 - Start from eight templates. Love story shows two portraits separately, then brings them together in a heart.

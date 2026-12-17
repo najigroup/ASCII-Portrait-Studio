@@ -1,0 +1,9 @@
+# The standalone download is built from src/.
+/index.html text eol=lf linguist-generated=true
+/src/sample.js text eol=lf linguist-generated=true
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
